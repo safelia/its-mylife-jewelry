@@ -110,3 +110,32 @@ footer>small{font-size:10px;color:#c8b8b3}
  .header-actions{gap:7px}.header-actions button{font-size:19px}
  .category-art{height:145px}.product-image{height:210px}
 }
+
+
+/* Language-specific typography requested by the shop owner */
+html[lang="th"] body,
+html[lang="th"] button,
+html[lang="th"] input,
+html[lang="th"] select {
+  font-family: "Athiti", sans-serif !important;
+}
+html[lang="en"] body,
+html[lang="en"] button,
+html[lang="en"] input,
+html[lang="en"] select {
+  font-family: "Bebas Neue", "DM Sans", sans-serif !important;
+  letter-spacing: .035em;
+}
+html[lang="zh-CN"] body,
+html[lang="zh-CN"] button,
+html[lang="zh-CN"] input,
+html[lang="zh-CN"] select {
+  font-family: "Ma Shan Zheng", cursive !important;
+  letter-spacing: .025em;
+}
+/* Preserve refined brand wordmark/display typography where it is intentional. */
+html[lang="th"] .brand span,
+html[lang="en"] .brand span,
+html[lang="zh-CN"] .brand span {
+  font-family: "Cormorant Garamond", serif !important;
+}
