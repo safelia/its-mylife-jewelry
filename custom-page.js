@@ -86,14 +86,17 @@ function updateOneBead(index){
   bead.title=language==="th"?`เม็ดที่ ${index+1} · ช่องว่าง`:language==="zh"?`第 ${index+1} 颗 · 空位`:`Bead ${index+1} · Empty`;
  }
 }
-function beadDiameter(){return Math.round(beadSize*2.2);}
+function beadDiameter(){
+ // Larger, more tactile slots; scale with the selected gemstone size.
+ return Math.round(Math.max(24, Math.min(52, beadSize*3.0)));
+}
 function renderBracelet(){
  const holder=document.getElementById("bracelet-render");
  const count=countBeads();
  if(assignments.length<count) assignments.push(...Array(count-assignments.length).fill(null));
  if(assignments.length>count) assignments=assignments.slice(0,count);
  holder.innerHTML="";
- const radius=35.5,diameter=beadDiameter();
+ const radius=34.5,diameter=beadDiameter();
  for(let i=0;i<count;i++){
   const angle=(-90+i*360/count)*Math.PI/180;
   const bead=document.createElement("button");

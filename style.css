@@ -519,3 +519,22 @@ body.stone-is-dragging{cursor:grabbing;user-select:none}
   border:2px solid #9b6571;
   box-shadow:0 0 0 6px #a56c7825!important;
 }
+
+
+/* More generous, elegant empty bead positions */
+.bracelet-bead.empty-slot{
+  border:1px solid #cbb9ae;
+  background:rgba(255,253,250,.42)!important;
+  box-shadow:0 1px 4px rgba(95,70,60,.08)!important;
+  opacity:1;
+}
+.bracelet-bead.empty-slot:hover{
+  border:1.5px solid #9b6571;
+  background:rgba(165,108,120,.08)!important;
+  box-shadow:0 0 0 4px rgba(165,108,120,.12)!important;
+}
+.bracelet-bead.empty-slot.drop-target{
+  border:2px solid #9b6571;
+  background:rgba(165,108,120,.12)!important;
+  box-shadow:0 0 0 6px rgba(165,108,120,.14)!important;
+}
