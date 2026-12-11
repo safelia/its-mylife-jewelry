@@ -35,14 +35,10 @@ function applySizeRules(){
   btn.classList.toggle("unavailable",!ok);
   btn.setAttribute("aria-disabled",String(!ok));
  });
- if(!allowed.includes(activeGem)){
-  activeGem=allowed[0];
-  assignments=Array(countBeads()).fill(activeGem);
- } else {
-  assignments=assignments.map(id=>allowed.includes(id)?id:allowed[0]);
- }
+ if(!allowed.includes(activeGem)) activeGem=allowed[0];
+ assignments=assignments.map(id=>id===null?null:(allowed.includes(id)?id:null));
 }
-function countBeads(){return Math.max(12,Math.round(wristSize*10/beadSize));}
+function countBeads(){return Math.max(8,Math.round(wristSize*10/beadSize));}
 function setText(){
  const t=TXT[language]; document.documentElement.lang=language==="zh"?"zh-CN":language;
  const ids={"back-home":"back","nav-custom":"nav","page-title":"title","page-desc":"desc","stones-title":"stones","stones-desc":"stonesDesc","drag-instruction":"drag","bead-title":"bead","bead-desc":"beadDesc","wrist-title":"wrist","wrist-desc":"wristDesc","preview-title":"preview","center-hint":"center","meta-count-label":"count","meta-size-label":"size","meta-wrist-label":"circ","selected-label":"selected","preview-note":"note"};
@@ -62,7 +58,7 @@ function updateSummaries(){
  document.getElementById("preview-count").textContent=count+" "+t.beads;
  document.getElementById("preview-size").textContent=beadSize+" mm";
  document.getElementById("preview-wrist").textContent=wristSize+" cm";
- const used=[...new Set(assignments)];
+ const used=[...new Set(assignments.filter(Boolean))];
  document.getElementById("selected-stones").innerHTML=used.map(id=>`<span>${GEM[id][language]}</span>`).join("");
  document.querySelectorAll(".stone-option").forEach(btn=>{
   const active=btn.dataset.stone===activeGem;
@@ -75,18 +71,26 @@ function updateSummaries(){
 function updateOneBead(index){
  const bead=document.querySelector(`.bracelet-bead[data-index="${index}"]`);
  if(!bead)return;
- const id=assignments[index],gem=GEM[id];
- bead.style.background=stoneBackground(id);
+ const id=assignments[index];
  bead.style.width=beadDiameter()+"px";
  bead.style.height=beadDiameter()+"px";
- bead.setAttribute("aria-label",`${index+1}: ${gem[language]}`);
- bead.title=`${index+1} · ${gem[language]}`;
+ bead.classList.toggle("empty-slot",!id);
+ if(id){
+  const gem=GEM[id];
+  bead.style.background=stoneBackground(id);
+  bead.setAttribute("aria-label",`${index+1}: ${gem[language]}`);
+  bead.title=`${index+1} · ${gem[language]}`;
+ }else{
+  bead.style.background="transparent";
+  bead.setAttribute("aria-label",`${index+1}: ${language==="th"?"ช่องว่าง":language==="zh"?"空位":"Empty slot"}`);
+  bead.title=language==="th"?`เม็ดที่ ${index+1} · ช่องว่าง`:language==="zh"?`第 ${index+1} 颗 · 空位`:`Bead ${index+1} · Empty`;
+ }
 }
-function beadDiameter(){return Math.max(19,Math.min(34,beadSize*2.35));}
+function beadDiameter(){return Math.round(beadSize*2.2);}
 function renderBracelet(){
  const holder=document.getElementById("bracelet-render");
  const count=countBeads();
- if(assignments.length<count) assignments.push(...Array(count-assignments.length).fill("rose"));
+ if(assignments.length<count) assignments.push(...Array(count-assignments.length).fill(null));
  if(assignments.length>count) assignments=assignments.slice(0,count);
  holder.innerHTML="";
  const radius=35.5,diameter=beadDiameter();
@@ -97,9 +101,11 @@ function renderBracelet(){
   bead.style.left=(50+Math.cos(angle)*radius)+"%";
   bead.style.top=(50+Math.sin(angle)*radius)+"%";
   bead.style.width=diameter+"px";bead.style.height=diameter+"px";
-  bead.style.background=stoneBackground(assignments[i]);
-  bead.setAttribute("aria-label",`${i+1}: ${GEM[assignments[i]][language]}`);
-  bead.title=`${i+1} · ${GEM[assignments[i]][language]}`;
+  const assigned=assignments[i];
+  bead.classList.toggle("empty-slot",!assigned);
+  bead.style.background=assigned?stoneBackground(assigned):"transparent";
+  bead.setAttribute("aria-label",assigned?`${i+1}: ${GEM[assigned][language]}`:`${i+1}: ${language==="th"?"ช่องว่าง":language==="zh"?"空位":"Empty slot"}`);
+  bead.title=assigned?`${i+1} · ${GEM[assigned][language]}`:`${i+1} · ${language==="th"?"ช่องว่าง":language==="zh"?"空位":"Empty"}`;
   bead.addEventListener("click",()=>{
    if(suppressClick){suppressClick=false;return;}
    assignments[i]=activeGem;updateOneBead(i);updateSummaries();
@@ -114,7 +120,7 @@ function selectGem(id){
 }
 document.getElementById("language-select").addEventListener("change",e=>{
  language=e.target.value;localStorage.setItem("mylife-language",language);setText();
- document.querySelectorAll(".bracelet-bead").forEach((b,i)=>{b.setAttribute("aria-label",`${i+1}: ${GEM[assignments[i]][language]}`);b.title=`${i+1} · ${GEM[assignments[i]][language]}`;});
+ document.querySelectorAll(".bracelet-bead").forEach((b,i)=>updateOneBead(i));
 });
 document.getElementById("gemstone-choices").addEventListener("click",e=>{
  const card=e.target.closest(".stone-option");if(!card||card.disabled)return;
@@ -129,7 +135,7 @@ document.getElementById("wrist-size-buttons").addEventListener("click",e=>{
  wristSize=Number(b.dataset.wrist);renderBracelet();
 });
 document.getElementById("reset-design").addEventListener("click",()=>{
- activeGem="rose";beadSize=8;wristSize=16;assignments=Array(countBeads()).fill("rose");applySizeRules();
+ activeGem="rose";beadSize=8;wristSize=16;assignments=Array(countBeads()).fill(null);applySizeRules();
  document.getElementById("save-feedback").textContent="";
  renderBracelet();
 });
@@ -175,6 +181,6 @@ document.addEventListener("pointerup",e=>finishDrag(e,false));
 document.addEventListener("pointercancel",e=>finishDrag(e,true));
 
 setText();
-assignments=Array(countBeads()).fill("rose");
+assignments=Array(countBeads()).fill(null);
 applySizeRules();
 renderBracelet();

@@ -500,3 +500,22 @@ body.stone-is-dragging{cursor:grabbing;user-select:none}
 @media(max-width:520px){
   .choice-row#bead-size-buttons{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+
+
+/* Empty bracelet positions: true transparent slots sized to the selected stone */
+.bracelet-bead.empty-slot{
+  background:transparent!important;
+  border:1.5px dashed #c9b7ad;
+  box-shadow:none!important;
+  opacity:.9;
+}
+.bracelet-bead.empty-slot:hover{
+  background:transparent!important;
+  border:1.5px solid #9b6571;
+  box-shadow:0 0 0 4px #a56c7820!important;
+}
+.bracelet-bead.empty-slot.drop-target{
+  background:#a56c780c!important;
+  border:2px solid #9b6571;
+  box-shadow:0 0 0 6px #a56c7825!important;
+}
