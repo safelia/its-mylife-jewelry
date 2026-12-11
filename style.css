@@ -810,3 +810,181 @@ footer>small{color:#cbb9b8}
  .hero-art{min-height:300px}
  .hero h1{font-size:51px}
 }
+
+
+/* Homepage primary headings use the requested Athiti Thai typeface */
+.hero h1,
+.section h2,
+.newsletter h2,
+.collection-banner h2,
+.products-top h2 {
+  font-family: "Athiti", "DM Sans", sans-serif !important;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.hero h1 {
+  line-height: 1.12;
+}
+.hero h1 em,
+.section h2 em,
+.collection-banner h2 em,
+.products-top h2 em {
+  font-family: "Athiti", "DM Sans", sans-serif !important;
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   GLOBAL BRAND SYSTEM — exact palette from the supplied swatch
+   EB4343 / F26665 / F98581 / FC9994
+   Applied consistently to Home + Custom pages.
+   ========================================================= */
+:root{
+  --brand-red:#EB4343;
+  --brand-coral:#F26665;
+  --brand-salmon:#F98581;
+  --brand-blush:#FC9994;
+  --brand-rose:var(--brand-red);
+  --brand-rose-deep:#D9363D;
+  --brand-rose-soft:var(--brand-salmon);
+  --brand-nude:#F8EFEB;
+  --brand-nude-light:#FCF8F5;
+  --brand-ivory:#FFFFFF;
+  --brand-ink:#332B2A;
+  --brand-muted:#8D7C78;
+}
+
+/* Language-specific typography across every page and component */
+html[lang="th"] body,
+html[lang="th"] body *,
+html:not([lang]) body,
+html:not([lang]) body *{
+  font-family:"Athiti",sans-serif !important;
+}
+html[lang="en"] body,
+html[lang="en"] body *{
+  font-family:"Bebas Neue","DM Sans",sans-serif !important;
+  letter-spacing:.025em;
+}
+html[lang="zh"] body,
+html[lang="zh-CN"] body,
+html[lang="zh"] body *,
+html[lang="zh-CN"] body *{
+  font-family:"Ma Shan Zheng",serif !important;
+  letter-spacing:0;
+}
+
+/* Keep the brand wordmark elegant in every language */
+.brand,.atelier-logo,.atelier-logo span,
+.brand span,.brand small,
+html[lang="en"] .brand,
+html[lang="zh"] .brand,
+html[lang="zh-CN"] .brand{
+  font-family:"Cormorant Garamond",serif !important;
+}
+html[lang="en"] .brand small,
+html[lang="zh"] .brand small,
+html[lang="zh-CN"] .brand small{
+  font-family:"DM Sans",sans-serif !important;
+}
+
+/* Common surfaces */
+body{background:#FCF8F5;color:#332B2A}
+.site-header,.atelier-header{background:#FFFFFF;border-color:#F3DCD8}
+.announcement{background:#EB4343;color:#fff}
+.announcement span{color:#FFE1DF}
+.nav a:hover,.nav .active,.atelier-header nav a.current{color:#EB4343;border-color:#EB4343}
+.header-actions button,.heart,.text-link{color:#EB4343}
+.site-header .language-picker select,
+.lang-switch select{background:#fff;border-color:#F3D2CF;color:#5D4B49}
+.atelier-main{background:#FCF8F5}
+.atelier-panel,.atelier-preview{background:#fff;border-color:#F2DCD7}
+.atelier-heading{border-color:#F0D9D5}
+.atelier-kicker,.heading-index b,.panel-title>span{color:#EB4343}
+.panel-title>span{border-color:#F1D5D1}
+.panel-title h2,.atelier-heading h1{color:#332B2A}
+.atelier-heading h1 span{color:#F26665}
+.stone-option{border-color:#F0D8D4;background:#fff}
+.stone-option.active{border-color:#EB4343;background:#FFF2F0}
+.stone-option em{color:#EB4343}
+.drag-instruction{background:#FFF1EF;color:#A65B58}
+.drag-instruction span{color:#EB4343}
+.choice-row button{border-color:#EBCFCB;background:#fff;color:#594947}
+.choice-row button.active{background:#EB4343;border-color:#EB4343;color:#fff}
+.choice-row button.active small{color:#fff0ef}
+.bracelet-stage{background:radial-gradient(circle,#fff 0%,#FCF6F2 65%,#F8EAE5 100%)}
+.bracelet-thread{border-color:#E8C9C4}
+.bracelet-stage:before{border-color:#EAD2CD}
+.bracelet-stage:after{border-color:#F1E1DC}
+.bracelet-center{color:#8F6C68}
+.bracelet-bead:hover{border-color:#EB4343;box-shadow:0 0 0 4px #EB434322,inset -4px -5px 7px #0002,inset 3px 3px 8px #ffffffb8}
+.bracelet-bead.drop-target{outline-color:#EB4343;box-shadow:0 0 0 6px #EB434322,inset -4px -5px 7px #0002,inset 3px 3px 8px #ffffffb8}
+.bracelet-bead.empty-slot{border-color:#E7BDB8;background:#FFFFFF80!important}
+.bracelet-bead.empty-slot:hover{border-color:#EB4343;background:#EB43430D!important}
+.bracelet-bead.empty-slot.drop-target{border-color:#EB4343;background:#EB434318!important}
+.preview-meta{border-color:#F0D9D5}
+.preview-meta b{color:#55413F}
+#selected-stones span{background:#FCE8E5;color:#B9363B}
+.reset-design{border-color:#E9BDB8;color:#C64A4B}
+.save-design{background:#EB4343;border-color:#EB4343;color:#fff}
+.save-design:hover{background:#D9363D}
+.save-feedback{color:#66846d}
+
+/* Homepage sections and product components */
+.hero{background:linear-gradient(115deg,#FCF8F5 0%,#F9EAE6 58%,#F8DCD8 100%)}
+.hero .eyebrow,.hero h1 em,.section .eyebrow,.newsletter .eyebrow,
+.section h2 em,.newsletter h2 em,.products-top h2 em{color:#EB4343}
+.hero h1{color:#332B2A}
+.hero-thai,.section-heading>p:last-child,.newsletter>p{color:#897976}
+.button{background:#EB4343;border-color:#EB4343;color:#fff}
+.button:hover{background:#D9363D;border-color:#D9363D}
+.hero-art{background:radial-gradient(ellipse at 50% 48%,#fff 0%,#FCF3EF 38%,#F8DCD8 100%)}
+.hero-art:before{border-color:#F9858166;box-shadow:0 0 0 12px #fff4,0 0 0 28px #fff2}
+.halo{border-color:#F2666580;box-shadow:0 0 0 10px #fff4,0 0 0 22px #fff3,0 22px 65px #A947471A}
+.gem{color:#EB4343;text-shadow:0 8px 25px #EB434326}
+.gem-two{color:#F26665}
+.hero-caption{color:#C14A4A}
+.hero-index{color:#EB4343}
+.benefits{background:#fff;border-color:#F1DEDA}
+.benefits span{color:#EB4343}
+.categories{background:#fff}
+.category-art,.category:nth-child(n) .category-art{
+  background:linear-gradient(145deg,#FFF7F4,#FBE3DF);
+  border-color:#F2DCD7;color:#EB4343
+}
+.category b{color:#403333}
+.category small{color:#EB4343}
+.products{background:#F8EFEB;border-color:#F0D9D4}
+.products-top h2,.section h2,.newsletter h2{color:#332B2A}
+.search-wrap{border-color:#F98581;color:#EB4343}
+.search-wrap input{color:#332B2A}
+.product-card{background:#fff;border-color:#F0DCD7}
+.product-image,.image-b,.image-c,.image-d{
+  background:radial-gradient(circle at 50% 40%,#fff 0%,#FCF0EC 68%,#F8DEDA 100%)
+}
+.placeholder-jewel{color:#F26665;text-shadow:0 8px 20px #EB434326}
+.tag{background:#EB4343}
+.product-info h3{color:#403333}
+.product-info p{color:#95827E}
+.product-info strong{color:#D9363D}
+.add-button{border-color:#F26665;color:#D9363D;background:#fff}
+.add-button:hover{background:#EB4343;border-color:#EB4343;color:#fff}
+.collection-banner{background:linear-gradient(110deg,#EB4343 0%,#F26665 55%,#F98581 100%);color:#fff}
+.collection-banner:before,.collection-banner:after{border-color:#fff5}
+.collection-banner .eyebrow,.collection-banner p{color:#FFF1EF}
+.collection-banner h2,.collection-banner h2 em{color:#fff}
+.button-light{background:#fff;color:#D9363D;border-color:#fff}
+.button-light:hover{background:#FFF0ED;color:#D9363D;border-color:#FFF0ED}
+.newsletter{background:#fff;border-color:#F1DEDA}
+footer{background:#38292A;border-top-color:#EB4343}
+footer .brand small{color:#FC9994}
+.cart-drawer{background:#fff}
+.cart-head{border-color:#F1DEDA}
+.cart-head h2,.cart-total strong{color:#D9363D}
+.scrim.show{background:#38292A8C}
+
+/* Consistent heading family and sizing across both pages */
+.hero h1,.section h2,.newsletter h2,.collection-banner h2,
+.products-top h2,.atelier-heading h1,.panel-title h2,.preview-heading h2{
+  font-weight:600;
+}
