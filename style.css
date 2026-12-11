@@ -1777,3 +1777,67 @@ body{background:#FFFFFF!important;color:#243B50!important}
 .category-tabs a.active,.category-tabs a:hover{background:#244B68!important;border-color:#B9A17B!important;color:#FFFFFF!important}
 .cart-drawer,.checkout-card{background:#FFFFFF!important;border-color:#B9A17B!important}
 input:focus,select:focus,textarea:focus{border-color:#5799BE!important;box-shadow:0 0 0 3px rgba(185,221,236,.38)!important;outline:0}
+
+
+/* USER REQUEST: solid colors only — no gradients anywhere */
+:root{
+ --paper:#FFFFFF!important;
+ --paper-2:#F5F9FC!important;
+ --ivory:#FFFFFF!important;
+ --ink:#243B50!important;
+ --muted:#53697B!important;
+ --rose:#D97898!important;
+ --rose-deep:#B95078!important;
+ --rose-soft:#F1B8C9!important;
+ --rose-pale:#FBEAF0!important;
+ --gold:#B9A17B!important;
+ --gold-line:rgba(185,161,123,.55)!important;
+ --gold-soft:#E9DDC9!important;
+ --teal:#244B68!important;
+ --teal-deep:#18364F!important;
+ --line:#DCE8EE!important;
+ --nude:#F5EAE2!important;
+ --sky:#B9DDEC!important;
+}
+body{background:#FFFFFF!important;color:#243B50!important}
+.announcement{background:#244B68!important}
+.site-header,.site-header.unified-header{background:#FFFFFF!important;border-bottom:1px solid #DCE8EE!important}
+.brand span,.unified-header .brand span{color:#244B68!important}
+.brand small,.unified-header .brand small{color:#B95078!important}
+.nav a,.unified-header .nav a{color:#3F566B!important}
+.nav a:hover,.nav .active,.unified-header .nav a:hover,.unified-header .nav a.active{color:#B95078!important}
+.nav a:after{background:#D97898!important}
+.hero{background:#F5EAE2!important;border-color:#B9A17B!important}
+.hero:before{background:rgba(255,255,255,.18)!important}
+.hero-copy{background:rgba(255,255,255,.82)!important;border-radius:24px!important;backdrop-filter:blur(3px)!important}
+.hero h1{color:#244B68!important}
+.hero h1 em{color:#B95078!important}
+.hero-thai{color:#40596D!important}
+.hero .eyebrow{color:#B95078!important}
+.hero .button,.button:not(.button-light),.checkout-submit{
+ background:#244B68!important;color:#FFFFFF!important;
+ border:1px solid #B9A17B!important;
+ box-shadow:0 6px 16px rgba(36,75,104,.12)!important;
+}
+.hero .button:hover,.button:not(.button-light):hover,.checkout-submit:hover{background:#B95078!important;color:#FFFFFF!important}
+.benefits{background:#F5F9FC!important;border-color:#DCE8EE!important}
+.benefits>div>span{color:#5799BE!important}
+.benefits p{color:#244B68!important}
+.section-heading h2,.products-top h2,.newsletter h2,.category-page-title,.atelier-heading h1{color:#244B68!important}
+.section-heading h2 em,.products-top h2 em{color:#B95078!important}
+.category-art{border:1px solid #DCE8EE!important;background:#FBEAF0!important}
+.category>span,.category h3{color:#244B68!important}
+.products{background:#F5F9FC!important}
+.product-card,.category-page-grid .product-card{background:#FFFFFF!important;border-color:rgba(185,161,123,.55)!important}
+.product-image,.category-page-grid .product-image{background:#F5EAE2!important}
+.product-info h3,.category-page-grid .product-info h3{color:#244B68!important}
+.product-info .price,.category-page-grid .product-info .price{color:#B95078!important}
+.product-card .add-button,.category-page-grid .add-button{background:#FFFFFF!important;color:#244B68!important;border-color:#B9A17B!important}
+.product-card .add-button:hover,.category-page-grid .add-button:hover{background:#244B68!important;color:#FFFFFF!important}
+.collection-banner{background:#244B68!important;border-color:#B9A17B!important}
+.newsletter{background:#FBEAF0!important}
+.site-footer,.home-footer{background:#18364F!important;border-top:1px solid #B9A17B!important}
+.category-intro-frame,.atelier-panel,.atelier-preview{background:#FFFFFF!important;border-color:rgba(185,161,123,.55)!important}
+.category-tabs a.active,.category-tabs a:hover{background:#244B68!important;border-color:#B9A17B!important;color:#FFFFFF!important}
+.cart-drawer,.checkout-card{background:#FFFFFF!important;border-color:#B9A17B!important}
+input:focus,select:focus,textarea:focus{border-color:#5799BE!important;box-shadow:0 0 0 3px rgba(185,221,236,.38)!important;outline:0}

@@ -60,3 +60,8 @@ Source and static assets were checked. A live browser automation session against
 - Updated the site-wide palette to deep blue, sky blue, white, warm nude and blush pink.
 - Applied the palette consistently to the announcement bar, navigation, hero, buttons, product cards, category tabs, newsletter, cart and footer.
 - Retained restrained champagne-gold borders as a subtle frame accent.
+
+
+## Solid-color correction
+- Removed gradient treatments from the active site palette overrides at the user's request.
+- Current palette uses flat solid blocks: deep blue, sky blue accents, white, nude and blush pink. Champagne gold remains a thin border accent.
