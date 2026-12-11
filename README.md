@@ -67,3 +67,7 @@ Connect the GitHub repository as a Static Site. Build command: blank. Publish di
 The latest storefront refresh uses warm ivory, muted rose, rose berry, champagne gold and deep teal. Gold is used as a fine outline/accent; deep teal is used for contrast and structure; rose berry is used for key actions. All three pages share the same navigation layout, typography and responsive styling.
 
 See `QA-REPORT.md` for the static review, interaction inventory and remaining production limitations.
+
+
+### Hero image fix
+The homepage now uses a locally stored jewelry still-life photograph in `assets/homepage-jewelry-banner.webp`. The CSS explicitly layers the image, overlay, and text so the hero photograph remains visible. The brighter rose/ivory/teal/gold palette is shared across the storefront pages.

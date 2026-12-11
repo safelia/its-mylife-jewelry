@@ -18,7 +18,7 @@ Updated: 2026-12-11
 ## Visual improvements
 - Rebuilt the shared navigation layout and mobile menu on all three pages.
 - Applied consistent rounded corners, spacing, typography, text contrast and muted-gold outlines.
-- Replaced the homepage hero image reference with the local `assets/homepage-jewelry-banner.webp` file, so the banner does not depend on an external image URL.
+- Replaced the homepage hero with a new local jewelry still-life photo showing a necklace, bracelet, earrings and gemstone ring; fixed the image stacking order so it renders above the hero background and below the text.
 - Refined category cards, product cards, collection banner, FAQ, cart, checkout modal and custom designer panels.
 - Added responsive layout rules for desktop, tablet and mobile.
 - Updated cache-busting query strings so browsers request the new stylesheet and scripts.
@@ -47,3 +47,10 @@ This project is still a static storefront. Cart and wishlist data are stored in 
 
 ## Live-site test status
 Source and static assets were checked. A live browser automation session against the deployed Render URL was not available in this editing environment, so this report does not claim a completed end-to-end test on the public site. After upload, verify the deployed homepage, category page, cart, checkout summary and custom designer on desktop and mobile.
+
+
+## Visual correction after storefront screenshot
+- Screenshot review identified the hero photo was hidden behind the hero background due to negative stacking order. The photo is now explicitly placed at z-index 0, the gradient overlay at z-index 1, and text at z-index 3.
+- Hero decorative placeholder art is hidden when the real hero photograph is present.
+- Colors have been brightened and strengthened: rose berry is more saturated, ivory is cleaner, teal is deeper, and gold remains a fine border/accent.
+- Product and category image assets are retained locally and do not require external image hosting.
