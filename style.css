@@ -139,3 +139,76 @@ html[lang="en"] .brand span,
 html[lang="zh-CN"] .brand span {
   font-family: "Cormorant Garamond", serif !important;
 }
+
+
+/* Custom stone bracelet studio — matches the nude / rose editorial storefront */
+.custom-studio{padding:82px 6.5% 90px;background:#f7f0eb;border-top:1px solid #e8d9d0}
+.custom-heading{text-align:center;margin:0 auto 42px;max-width:760px}
+.custom-heading h2{font:500 40px/1.25 "Cormorant Garamond","Athiti",serif;color:#30282a;margin:10px 0}
+.custom-heading h2 em{color:#a85f70}
+.custom-heading>p:last-child{font-size:14px;color:#817477;margin:0}
+.custom-layout{display:grid;grid-template-columns:minmax(240px, .95fr) minmax(340px,1.3fr) minmax(245px,.9fr);gap:22px;max-width:1380px;margin:auto;align-items:stretch}
+.stone-picker,.bracelet-preview-panel,.custom-summary{background:#fffaf7;border:1px solid #e6d8d0;padding:24px;min-width:0}
+.custom-step{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.custom-step>span{font:500 22px "Cormorant Garamond",serif;color:#a85f70;border-right:1px solid #dfcfc6;padding-right:12px}
+.custom-step b{display:block;font-size:15px;font-weight:500;color:#30282a}
+.custom-step small{display:block;color:#918386;font-size:11px;margin-top:2px}
+.stone-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stone-option{display:grid;grid-template-columns:42px 1fr;grid-template-rows:auto auto;align-items:center;column-gap:10px;text-align:left;padding:10px 8px;background:#fff;border:1px solid #e9ded8;border-radius:3px;cursor:pointer;transition:.18s;min-width:0;color:#30282a}
+.stone-option:hover{border-color:#c49a9d;background:#fcf6f2}
+.stone-option[aria-pressed="true"]{border-color:#a85f70;background:#f8eeeb;box-shadow:inset 0 0 0 1px #a85f7030}
+.stone-swatch{grid-row:1/3;width:38px;height:38px;border-radius:50%;display:block;border:1px solid #ffffff;box-shadow:inset -4px -5px 8px #34282a22,0 1px 4px #3d292a20}
+.swatch-rose{background:radial-gradient(circle at 32% 28%,#ffe8e8,#e6aeb7 52%,#b97687)}
+.swatch-moon{background:radial-gradient(circle at 32% 25%,#fff,#e9e9dc 50%,#bfc7bd)}
+.swatch-amethyst{background:radial-gradient(circle at 32% 25%,#ead9fa,#9875b8 55%,#604575)}
+.swatch-jade{background:radial-gradient(circle at 32% 25%,#e2f0d8,#8eae91 55%,#557d65)}
+.swatch-tiger{background:radial-gradient(circle at 32% 25%,#f6d18a,#a86a31 55%,#54352a)}
+.swatch-lapis{background:radial-gradient(circle at 32% 25%,#9bbbe4,#345b9b 55%,#172a55)}
+.swatch-obsidian{background:radial-gradient(circle at 32% 25%,#777,#272529 55%,#08090c)}
+.swatch-citrine{background:radial-gradient(circle at 32% 25%,#fff0a9,#d9a33d 55%,#9d6524)}
+.stone-option b{font-size:12px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stone-option small{font:10px "DM Sans",sans-serif;color:#918386;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.custom-hint{font-size:11px;color:#998b89;margin:16px 0 0}
+.bracelet-preview-panel{display:flex;flex-direction:column}
+.bracelet-stage{min-height:390px;background:radial-gradient(circle at 50% 43%,#fff 0,#fbf7f3 52%,#f0e6df 100%);border:1px solid #eee4dc;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.bracelet-preview{width:300px;height:300px;position:relative;border-radius:50%;max-width:90%;max-height:90%}
+.bracelet-bead{position:absolute;left:50%;top:50%;border-radius:50%;border:1px solid #ffffffb8;box-shadow:inset -5px -6px 8px #3a272a24,inset 3px 3px 6px #ffffffb8,0 3px 6px #4c39351f;transform:translate(-50%,-50%);transition:all .2s}
+.preview-caption{position:absolute;left:0;right:0;bottom:20px;text-align:center;pointer-events:none}
+.preview-caption span{display:block;font:500 16px "Cormorant Garamond",serif;letter-spacing:.28em;color:#a88d82}
+.preview-caption small{font:9px "DM Sans";letter-spacing:.18em;color:#b7a7a0}
+.preview-legend{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:10px;color:#786b6d}
+.legend-item i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.custom-field{display:block;margin-bottom:16px}
+.custom-field>span{display:block;font-size:12px;color:#76686a;margin-bottom:7px}
+.custom-field select{width:100%;padding:11px 12px;border:1px solid #dfd0c8;background:#fffdfb;color:#342a2d;border-radius:3px;font:13px "Athiti",sans-serif}
+.custom-selected{border-top:1px solid #e8ddd6;border-bottom:1px solid #e8ddd6;padding:16px 0;margin:6px 0}
+.custom-selected>b{font-size:12px;font-weight:500;color:#493d3e}
+#selected-stones{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.selected-stone-chip{font-size:10px;background:#f3e8e3;color:#74545b;padding:5px 8px;border-radius:2px}
+.selected-empty{font-size:11px;color:#a39490}
+.custom-stats{padding:8px 0 16px}
+.custom-stats>div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #f0e8e3;font-size:11px;color:#897b7c}
+.custom-stats strong{font:500 11px "DM Sans",sans-serif;color:#57484a;white-space:nowrap}
+.custom-reset,.custom-add{width:100%;justify-content:center;margin-top:9px;cursor:pointer}
+.custom-reset{background:transparent;border:1px solid #b99b91;color:#79555d}
+.custom-reset:hover{background:#f4e9e4;color:#704650}
+.custom-add{background:#765a60}
+.custom-disclaimer{font-size:10px;line-height:1.6;color:#9a8e8b;margin:13px 0 0}
+.custom-feedback{font-size:11px;min-height:18px;color:#6e806f;margin:8px 0 0}
+@media(max-width:1100px){
+ .custom-layout{grid-template-columns:1fr 1fr}
+ .custom-summary{grid-column:1/-1}
+ .custom-summary{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
+ .custom-summary .custom-step,.custom-summary .custom-selected,.custom-summary .custom-stats,.custom-summary .custom-disclaimer,.custom-summary .custom-feedback{grid-column:1/-1}
+ .custom-summary .custom-reset,.custom-summary .custom-add{align-self:end}
+}
+@media(max-width:700px){
+ .custom-studio{padding:58px 5%}
+ .custom-heading h2{font-size:32px}
+ .custom-layout{grid-template-columns:1fr;gap:14px}
+ .custom-summary{grid-column:auto;display:block}
+ .bracelet-stage{min-height:340px}
+ .bracelet-preview{width:270px;height:270px}
+ .stone-picker,.bracelet-preview-panel,.custom-summary{padding:18px}
+}

@@ -122,3 +122,129 @@ document.querySelectorAll(".heart").forEach(button => button.addEventListener("c
 }));
 document.querySelector(".checkout").addEventListener("click",()=>alert(translations[currentLanguage].checkoutAlert));
 setLanguage(currentLanguage);
+
+
+/* Custom stone bracelet builder */
+Object.assign(translations.th,{
+  navCustom:"ออกแบบกำไล",customEyebrow:"CREATE YOUR OWN",customTitle:"ออกแบบกำไลหิน",customTitleEm:"ในแบบของคุณ",
+  customIntro:"เลือกหินที่ชอบ จับคู่สีและขนาด แล้วสร้างชิ้นพิเศษที่เป็นคุณ",
+  chooseStones:"เลือกหินที่ชอบ",chooseStonesHint:"เลือกได้มากกว่าหนึ่งชนิด",stoneRose:"โรสควอตซ์",stoneMoon:"มูนสโตน",
+  stoneAmethyst:"อเมทิสต์",stoneJade:"หยก",stoneTiger:"ไทเกอร์อาย",stoneLapis:"ลาพิสลาซูลี",stoneObsidian:"ออบซิเดียน",stoneCitrine:"ซิทริน",
+  stoneHint:"แตะหินเพื่อเลือกหรือยกเลิกการเลือก",previewDesign:"ดูแบบกำไลของคุณ",previewHint:"ตัวอย่างการจัดเรียงหินโดยประมาณ",
+  yourCreation:"YOUR PERSONAL CREATION",makeItYours:"ปรับขนาดให้พอดี",sizeHint:"เลือกขนาดเม็ดหินและข้อมือ",
+  beadSize:"ขนาดเม็ดหิน",wristSize:"รอบข้อมือ",selectedStones:"หินที่เลือก",selectStoneEmpty:"ยังไม่ได้เลือกหิน",
+  estimatedBeads:"จำนวนเม็ดโดยประมาณ",beadDiameter:"ขนาดเม็ด",wristLabel:"รอบข้อมือ",resetDesign:"เริ่มออกแบบใหม่",
+  saveDesign:"บันทึกแบบที่เลือก",customDisclaimer:"* จำนวนเม็ดเป็นค่าประมาณ อาจปรับตามขนาดจริงของหินและการประกอบ",
+  savedDesign:"บันทึกแบบของคุณไว้ในอุปกรณ์นี้แล้ว",needStone:"เลือกหินอย่างน้อย 1 ชนิดก่อนบันทึก",
+  beadUnit:"เม็ด",stoneNames:{rose:"โรสควอตซ์",moon:"มูนสโตน",amethyst:"อเมทิสต์",jade:"หยก",tiger:"ไทเกอร์อาย",lapis:"ลาพิสลาซูลี",obsidian:"ออบซิเดียน",citrine:"ซิทริน"}
+});
+Object.assign(translations.en,{
+  navCustom:"Custom bracelet",customEyebrow:"CREATE YOUR OWN",customTitle:"Design your bracelet",customTitleEm:"your way",
+  customIntro:"Choose your favorite gemstones, mix colors and sizes, and create a piece that feels uniquely yours.",
+  chooseStones:"Choose your stones",chooseStonesHint:"Select one or more gemstones",stoneRose:"Rose Quartz",stoneMoon:"Moonstone",
+  stoneAmethyst:"Amethyst",stoneJade:"Jade",stoneTiger:"Tiger's Eye",stoneLapis:"Lapis Lazuli",stoneObsidian:"Obsidian",stoneCitrine:"Citrine",
+  stoneHint:"Tap a stone to select or deselect it",previewDesign:"Your bracelet preview",previewHint:"An approximate arrangement of your selected stones",
+  yourCreation:"YOUR PERSONAL CREATION",makeItYours:"Make it yours",sizeHint:"Choose bead and wrist size",
+  beadSize:"Gemstone bead size",wristSize:"Wrist circumference",selectedStones:"Selected stones",selectStoneEmpty:"No stones selected yet",
+  estimatedBeads:"Estimated bead count",beadDiameter:"Bead size",wristLabel:"Wrist size",resetDesign:"Start over",
+  saveDesign:"Save my design",customDisclaimer:"* Bead count is an estimate and may vary with actual stone size and assembly.",
+  savedDesign:"Your design has been saved on this device.",needStone:"Please select at least one gemstone first.",
+  beadUnit:"beads",stoneNames:{rose:"Rose Quartz",moon:"Moonstone",amethyst:"Amethyst",jade:"Jade",tiger:"Tiger's Eye",lapis:"Lapis Lazuli",obsidian:"Obsidian",citrine:"Citrine"}
+});
+Object.assign(translations.zh,{
+  navCustom:"定制手链",customEyebrow:"CREATE YOUR OWN",customTitle:"设计专属手链",customTitleEm:"由你决定",
+  customIntro:"选择喜欢的天然石，搭配颜色与尺寸，设计属于自己的独特饰品。",
+  chooseStones:"选择天然石",chooseStonesHint:"可选择一种或多种",stoneRose:"粉晶",stoneMoon:"月光石",
+  stoneAmethyst:"紫水晶",stoneJade:"翡翠",stoneTiger:"虎眼石",stoneLapis:"青金石",stoneObsidian:"黑曜石",stoneCitrine:"黄水晶",
+  stoneHint:"点击宝石即可选择或取消",previewDesign:"手链效果预览",previewHint:"根据所选宝石生成的排列示意",
+  yourCreation:"YOUR PERSONAL CREATION",makeItYours:"调整合适尺寸",sizeHint:"选择珠子与手腕尺寸",
+  beadSize:"珠子尺寸",wristSize:"手腕周长",selectedStones:"已选宝石",selectStoneEmpty:"尚未选择宝石",
+  estimatedBeads:"预计珠子数量",beadDiameter:"珠子尺寸",wristLabel:"手腕尺寸",resetDesign:"重新设计",
+  saveDesign:"保存设计",customDisclaimer:"* 珠子数量为估算值，实际数量可能因宝石尺寸及制作方式而调整。",
+  savedDesign:"设计已保存在此设备中。",needStone:"请至少选择一种宝石。",
+  beadUnit:"颗",stoneNames:{rose:"粉晶",moon:"月光石",amethyst:"紫水晶",jade:"翡翠",tiger:"虎眼石",lapis:"青金石",obsidian:"黑曜石",citrine:"黄水晶"}
+});
+
+const customStoneData = {
+  rose:{color:"#ddaeb8"},moon:{color:"#dce0d2"},amethyst:{color:"#9676b6"},jade:{color:"#91ad94"},
+  tiger:{color:"#b77b42"},lapis:{color:"#345b9b"},obsidian:{color:"#29282d"},citrine:{color:"#d7a13f"}
+};
+let chosenStones = ["rose"];
+
+const originalSetLanguage = setLanguage;
+setLanguage = function(language){
+  originalSetLanguage(language);
+  renderCustomStudio();
+};
+
+function renderCustomStudio(){
+  const t = translations[currentLanguage];
+  const grid = document.getElementById("stone-grid");
+  if(!grid) return;
+  grid.querySelectorAll(".stone-option").forEach(button=>{
+    button.setAttribute("aria-pressed", chosenStones.includes(button.dataset.stone) ? "true" : "false");
+  });
+  const names = t.stoneNames;
+  const selected = document.getElementById("selected-stones");
+  selected.innerHTML = chosenStones.length
+    ? chosenStones.map(id=>`<span class="selected-stone-chip">${names[id]}</span>`).join("")
+    : `<span class="selected-empty">${t.selectStoneEmpty}</span>`;
+
+  const beadSize = Number(document.getElementById("bead-size").value);
+  const wrist = Number(document.getElementById("wrist-size").value);
+  const count = Math.max(12,Math.round((wrist*10)/(beadSize+0.15)));
+  document.getElementById("bead-count").textContent = `${count} ${t.beadUnit}`;
+  document.getElementById("bead-size-label").textContent = `${beadSize} mm`;
+  document.getElementById("wrist-size-label").textContent = `${wrist} cm`;
+
+  const preview = document.getElementById("bracelet-preview");
+  preview.innerHTML = "";
+  const radius = 116;
+  const beadDiameter = Math.max(18,Math.min(31,beadSize*2.8));
+  for(let i=0;i<count;i++){
+    const id = chosenStones.length ? chosenStones[i % chosenStones.length] : "moon";
+    const bead = document.createElement("span");
+    bead.className = "bracelet-bead";
+    const angle = (Math.PI*2*i/count) - Math.PI/2;
+    bead.style.width = `${beadDiameter}px`;
+    bead.style.height = `${beadDiameter}px`;
+    bead.style.background = `radial-gradient(circle at 32% 25%, #ffffff 0%, ${customStoneData[id].color} 48%, ${customStoneData[id].color} 100%)`;
+    bead.style.transform = `translate(-50%,-50%) translate(${Math.cos(angle)*radius}px,${Math.sin(angle)*radius}px)`;
+    preview.appendChild(bead);
+  }
+  const legend = document.getElementById("preview-legend");
+  legend.innerHTML = chosenStones.map(id=>`<span class="legend-item"><i style="background:${customStoneData[id].color}"></i>${names[id]}</span>`).join("");
+}
+
+document.getElementById("stone-grid")?.addEventListener("click",event=>{
+  const button = event.target.closest(".stone-option");
+  if(!button) return;
+  const id = button.dataset.stone;
+  chosenStones = chosenStones.includes(id) ? chosenStones.filter(x=>x!==id) : [...chosenStones,id];
+  renderCustomStudio();
+});
+document.getElementById("bead-size")?.addEventListener("change",renderCustomStudio);
+document.getElementById("wrist-size")?.addEventListener("change",renderCustomStudio);
+document.getElementById("custom-reset")?.addEventListener("click",()=>{
+  chosenStones=["rose"];
+  document.getElementById("bead-size").value="8";
+  document.getElementById("wrist-size").value="16";
+  document.getElementById("custom-feedback").textContent="";
+  renderCustomStudio();
+});
+document.getElementById("custom-add")?.addEventListener("click",()=>{
+  const feedback=document.getElementById("custom-feedback");
+  if(!chosenStones.length){
+    feedback.textContent=translations[currentLanguage].needStone;
+    return;
+  }
+  const design={
+    stones:chosenStones,
+    beadSize:document.getElementById("bead-size").value,
+    wristSize:document.getElementById("wrist-size").value,
+    savedAt:new Date().toISOString()
+  };
+  localStorage.setItem("mylife-custom-bracelet",JSON.stringify(design));
+  feedback.textContent=translations[currentLanguage].savedDesign;
+});
+renderCustomStudio();
