@@ -7,7 +7,9 @@ const GEM={
  tiger:{th:"ไทเกอร์อาย",en:"Tiger's Eye",zh:"虎眼石",color:"#b7773d"},
  lapis:{th:"ลาพิสลาซูลี",en:"Lapis Lazuli",zh:"青金石",color:"#345b9b"},
  obsidian:{th:"ออบซิเดียน",en:"Obsidian",zh:"黑曜石",color:"#29282d"},
- citrine:{th:"ซิทริน",en:"Citrine",zh:"黄水晶",color:"#d7a13f"}
+ citrine:{th:"ซิทริน",en:"Citrine",zh:"黄水晶",color:"#d7a13f"},
+ amazonite:{th:"อะมาซอนไนต์",en:"Amazonite",zh:"天河石",color:"#83b9ad"},
+ yellowAgate:{th:"เยลโล่อาเกต",en:"Yellow Agate",zh:"黄玛瑙",color:"#e0b64f"}
 };
 const TXT={
  th:{back:"หน้าร้าน",nav:"ออกแบบกำไล",title:'ออกแบบกำไล<span>ในแบบคุณ</span>',desc:"เลือกหิน กำหนดขนาด และจัดเรียงเม็ดหินได้อย่างอิสระ",stones:"เลือกหินของคุณ",stonesDesc:"เลือกหินเพื่อใช้จัดวางบนกำไล",drag:"เลือกหินแล้วลากไปวางบนเม็ดกำไล หรือเลือกหินแล้วแตะเม็ดที่ต้องการ",bead:"ขนาดเม็ดหิน",beadDesc:"เลือกขนาดที่ต้องการ",wrist:"ขนาดรอบข้อมือ",wristDesc:"เลือกขนาดที่สวมใส่สบาย",preview:"แบบกำไลของคุณ",center:"เลือกหินเพื่อเริ่มออกแบบ",count:"จำนวนเม็ดโดยประมาณ",size:"ขนาดหิน",circ:"รอบข้อมือ",selected:"หินที่ใช้ในแบบนี้",reset:"เริ่มใหม่",save:"บันทึกแบบของฉัน",note:"คลิกเม็ดหินบนกำไลเพื่อเปลี่ยนเป็นหินที่เลือกอยู่ สามารถจัดเรียงแต่ละเม็ดได้อย่างอิสระ",saved:"บันทึกแบบกำไลไว้ในอุปกรณ์นี้แล้ว",beads:"เม็ด",lang:"ภาษา"},
@@ -20,6 +22,26 @@ let activeGem="rose",beadSize=8,wristSize=16;
 let assignments=[];
 let drag=null,dragged=false,suppressClick=false;
 
+function allowedGemsForSize(size){
+ if(size===18) return ["amazonite","yellowAgate"];
+ if(size===20) return ["tiger"];
+ return Object.keys(GEM);
+}
+function applySizeRules(){
+ const allowed=allowedGemsForSize(beadSize);
+ document.querySelectorAll(".stone-option").forEach(btn=>{
+  const ok=allowed.includes(btn.dataset.stone);
+  btn.disabled=!ok;
+  btn.classList.toggle("unavailable",!ok);
+  btn.setAttribute("aria-disabled",String(!ok));
+ });
+ if(!allowed.includes(activeGem)){
+  activeGem=allowed[0];
+  assignments=Array(countBeads()).fill(activeGem);
+ } else {
+  assignments=assignments.map(id=>allowed.includes(id)?id:allowed[0]);
+ }
+}
 function countBeads(){return Math.max(12,Math.round(wristSize*10/beadSize));}
 function setText(){
  const t=TXT[language]; document.documentElement.lang=language==="zh"?"zh-CN":language;
@@ -95,19 +117,19 @@ document.getElementById("language-select").addEventListener("change",e=>{
  document.querySelectorAll(".bracelet-bead").forEach((b,i)=>{b.setAttribute("aria-label",`${i+1}: ${GEM[assignments[i]][language]}`);b.title=`${i+1} · ${GEM[assignments[i]][language]}`;});
 });
 document.getElementById("gemstone-choices").addEventListener("click",e=>{
- const card=e.target.closest(".stone-option");if(!card)return;
+ const card=e.target.closest(".stone-option");if(!card||card.disabled)return;
  selectGem(card.dataset.stone);
 });
 document.getElementById("bead-size-buttons").addEventListener("click",e=>{
  const b=e.target.closest("[data-size]");if(!b)return;
- beadSize=Number(b.dataset.size);renderBracelet();
+ beadSize=Number(b.dataset.size);applySizeRules();renderBracelet();
 });
 document.getElementById("wrist-size-buttons").addEventListener("click",e=>{
  const b=e.target.closest("[data-wrist]");if(!b)return;
  wristSize=Number(b.dataset.wrist);renderBracelet();
 });
 document.getElementById("reset-design").addEventListener("click",()=>{
- activeGem="rose";beadSize=8;wristSize=16;assignments=Array(countBeads()).fill("rose");
+ activeGem="rose";beadSize=8;wristSize=16;assignments=Array(countBeads()).fill("rose");applySizeRules();
  document.getElementById("save-feedback").textContent="";
  renderBracelet();
 });
@@ -119,7 +141,7 @@ document.getElementById("save-design").addEventListener("click",()=>{
 // Drag interaction deliberately has no floating/animated clone. The bead itself is the drop target.
 const palette=document.getElementById("gemstone-choices");
 palette.addEventListener("pointerdown",e=>{
- const card=e.target.closest(".stone-option");if(!card||e.button!==0)return;
+ const card=e.target.closest(".stone-option");if(!card||card.disabled||e.button!==0)return;
  drag={id:card.dataset.stone,pointerId:e.pointerId,x:e.clientX,y:e.clientY,moved:false,card};
 },{passive:true});
 document.addEventListener("pointermove",e=>{
@@ -154,4 +176,5 @@ document.addEventListener("pointercancel",e=>finishDrag(e,true));
 
 setText();
 assignments=Array(countBeads()).fill("rose");
+applySizeRules();
 renderBracelet();
