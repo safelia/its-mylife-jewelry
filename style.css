@@ -1062,3 +1062,121 @@ footer .brand small{color:#F8A3A5}
   background:linear-gradient(100deg,#D9435E 0%,#E5556C 55%,#F17B88 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
+
+
+/* FINAL VISUAL OVERRIDE — strong, clearly visible raspberry-pink gradients */
+:root{
+  --mylife-pink:#E5556C;
+  --mylife-pink-dark:#D94A63;
+  --mylife-pink-light:#F58A96;
+  --mylife-pink-pale:#F9B0B4;
+  --mylife-gradient:linear-gradient(110deg,#D94A63 0%,#E5556C 48%,#F58A96 100%);
+  --mylife-gradient-soft:linear-gradient(120deg,#FFF8F6 0%,#FCE9E7 42%,#F7CFD0 100%);
+}
+body .announcement{
+  background:linear-gradient(90deg,#D94A63 0%,#E5556C 50%,#F58A96 100%) !important;
+  color:#fff !important;
+}
+body .announcement span{color:#FFE8E8 !important}
+body .site-header{border-bottom:1px solid #F4D4D4 !important}
+body .site-header .brand small{color:#E5556C !important}
+body .site-header .nav a:hover,
+body .site-header .nav .active{color:#E5556C !important;border-color:#E5556C !important}
+body .site-header .header-actions button,
+body .site-header .heart{color:#E5556C !important}
+body .site-header .language-picker select{
+  border-color:#F1B9BE !important;color:#6E5154 !important
+}
+body .hero{
+  background:linear-gradient(112deg,#FFF9F7 0%,#FCEAE8 38%,#F8D6D5 72%,#F5C3C8 100%) !important;
+}
+body .hero-art{
+  background:linear-gradient(135deg,#FBE7E5 0%,#F7D2D2 48%,#F2B9C0 100%) !important;
+}
+body .hero-art:before{
+  border-color:#E5556C88 !important;
+  box-shadow:0 0 0 12px #fff5,0 0 0 28px #F58A9633 !important;
+}
+body .hero .eyebrow{color:#D94A63 !important}
+body .hero h1 em{
+  background:linear-gradient(100deg,#D94A63 0%,#E5556C 52%,#F58A96 100%) !important;
+  -webkit-background-clip:text !important;background-clip:text !important;
+  color:transparent !important;
+}
+body .hero .button,
+body a.button,
+body button.button{
+  background:linear-gradient(110deg,#D94A63 0%,#E5556C 50%,#F58A96 100%) !important;
+  border:1px solid #E5556C !important;color:#fff !important;
+  box-shadow:0 7px 20px #E5556C30 !important;
+}
+body .hero .button:hover,
+body a.button:hover{
+  background:linear-gradient(110deg,#C83C57 0%,#D94A63 50%,#EA7181 100%) !important;
+}
+body .benefits{border-top:2px solid #F4C3C6 !important}
+body .benefits span{color:#E5556C !important}
+body .categories{background:linear-gradient(180deg,#fff 0%,#FFF9F7 100%) !important}
+body .category-art,
+body .category:nth-child(n) .category-art{
+  background:linear-gradient(145deg,#FCE8E6 0%,#F7D0D0 52%,#F3BFC4 100%) !important;
+  border-color:#F2C4C5 !important;color:#D94A63 !important;
+}
+body .category small{color:#D94A63 !important}
+body .products{
+  background:linear-gradient(120deg,#FDF3F0 0%,#F9E6E2 55%,#F7D9D8 100%) !important;
+  border-color:#F1D0CC !important;
+}
+body .product-card{background:#FFFEFD !important;border-color:#F1D5D2 !important}
+body .product-image,
+body .image-b,body .image-c,body .image-d{
+  background:linear-gradient(145deg,#FFF9F7 0%,#FBE7E4 50%,#F5D0D0 100%) !important;
+}
+body .placeholder-jewel{color:#E5556C !important}
+body .tag{background:linear-gradient(110deg,#D94A63,#E5556C,#F58A96) !important}
+body .product-info strong{color:#D94A63 !important}
+body .add-button{
+  color:#D94A63 !important;border-color:#E5556C !important;background:#fff !important;
+}
+body .add-button:hover{
+  color:#fff !important;background:var(--mylife-gradient) !important;
+}
+body .collection-banner{
+  background:linear-gradient(110deg,#D94A63 0%,#E5556C 48%,#F58A96 100%) !important;
+}
+body .newsletter{border-top:3px solid #E5556C !important}
+body footer{border-top:3px solid #E5556C !important}
+body .cart-head h2,body .cart-total strong{color:#D94A63 !important}
+
+/* Custom gemstone studio: use the same visible pink gradient identity */
+body .atelier-main{background:linear-gradient(135deg,#FFF9F7 0%,#FDF0ED 100%) !important}
+body .atelier-heading h1 span{color:#E5556C !important}
+body .atelier-kicker,body .heading-index b,body .panel-title>span{color:#D94A63 !important}
+body .stone-option.active{
+  border-color:#E5556C !important;background:linear-gradient(120deg,#FFF4F2,#FCE1E0) !important;
+}
+body .stone-option em{color:#D94A63 !important}
+body .drag-instruction{background:linear-gradient(110deg,#FFF3F0,#FBE2E1) !important}
+body .choice-row button.active{
+  background:linear-gradient(110deg,#D94A63 0%,#E5556C 50%,#F58A96 100%) !important;
+  border-color:#E5556C !important;color:#fff !important;
+}
+body .bracelet-stage{
+  background:linear-gradient(135deg,#FFF9F7 0%,#FCEAE7 58%,#F7D9D8 100%) !important;
+}
+body .bracelet-thread{border-color:#E9BFC1 !important}
+body .bracelet-stage:before{border-color:#E9BFC188 !important}
+body .bracelet-stage:after{border-color:#F1D7D4 !important}
+body .bracelet-bead:hover{border-color:#E5556C !important}
+body .bracelet-bead.drop-target{outline-color:#E5556C !important}
+body .bracelet-bead.empty-slot{border-color:#DFAEB3 !important}
+body .bracelet-bead.empty-slot:hover,
+body .bracelet-bead.empty-slot.drop-target{
+  border-color:#E5556C !important;background:#E5556C18 !important;
+}
+body #selected-stones span{background:#FCE2E3 !important;color:#C83F59 !important}
+body .save-design{
+  background:linear-gradient(110deg,#D94A63 0%,#E5556C 50%,#F58A96 100%) !important;
+  border-color:#E5556C !important;
+}
+body .reset-design{border-color:#E8AEB4 !important;color:#D94A63 !important}
