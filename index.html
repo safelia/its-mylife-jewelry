@@ -12,14 +12,14 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="announcement">✦ ส่งฟรีเมื่อช้อปครบ 1,500 บาท <span> | </span> Handmade with love</div>
+  <div class="announcement" data-i18n="announcement">✦ ส่งฟรีเมื่อช้อปครบ 1,500 บาท <span> | </span> Handmade with love</div>
   <header class="site-header">
     <a class="brand" href="#"><span>It's mylife</span><small>J E W E L R Y</small></a>
     <button class="menu-toggle" aria-label="เปิดเมนู" onclick="document.body.classList.toggle('nav-open')">☰</button>
     <nav class="nav">
-      <a class="active" href="#home">หน้าแรก</a><a href="#shop">สินค้า</a><a href="#collections">คอลเลกชัน</a><a href="#story">เรื่องราวของเรา</a><a href="#contact">ติดต่อเรา</a>
+      <a class="active" href="#home" data-i18n="navHome">หน้าแรก</a><a href="#shop" data-i18n="navShop">สินค้า</a><a href="#collections" data-i18n="navCollections">คอลเลกชัน</a><a href="#story" data-i18n="navStory">เรื่องราวของเรา</a><a href="#contact" data-i18n="navContact">ติดต่อเรา</a>
     </nav>
-    <div class="header-actions"><button aria-label="ค้นหา" onclick="document.getElementById('search').focus()">⌕</button><button aria-label="ตะกร้า" onclick="toggleCart()">♡ <b id="cart-count">0</b></button></div>
+    <div class="header-actions"><label class="language-picker" aria-label="Select language"><span>文</span><select id="language-select" onchange="setLanguage(this.value)"><option value="th">TH</option><option value="en">EN</option><option value="zh">中文</option></select></label><button aria-label="ค้นหา" data-i18n-aria="searchAria" onclick="document.getElementById('search').focus()">⌕</button><button aria-label="ตะกร้าสินค้า" data-i18n-aria="cartAria" onclick="toggleCart()">♡ <b id="cart-count">0</b></button></div>
   </header>
 
   <main>
@@ -27,8 +27,8 @@
       <div class="hero-copy">
         <p class="eyebrow">IT'S MYLIFE JEWELRY</p>
         <h1>Jewelry that<br><em>tells your story.</em></h1>
-        <p class="hero-thai">เครื่องประดับที่บอกเล่าเรื่องราว<br>และความเป็นตัวคุณ</p>
-        <a class="button" href="#shop">เลือกชมสินค้า <span>→</span></a>
+        <p class="hero-thai" data-i18n="heroText">เครื่องประดับที่บอกเล่าเรื่องราว<br>และความเป็นตัวคุณ</p>
+        <a class="button" href="#shop"><span data-i18n="shopNow">เลือกชมสินค้า</span> <span>→</span></a>
       </div>
       <div class="hero-art" role="img" aria-label="ภาพตัวอย่างเครื่องประดับอัญมณีโทนชมพูและทอง">
         <div class="halo"></div><div class="gem gem-one">✧</div><div class="gem gem-two">✦</div>
@@ -38,53 +38,53 @@
     </section>
 
     <section class="benefits">
-      <div><span>✧</span><p>HANDMADE<br><small>ใส่ใจในทุกรายละเอียด</small></p></div>
-      <div><span>◇</span><p>THOUGHTFUL DESIGN<br><small>ออกแบบด้วยความตั้งใจ</small></p></div>
-      <div><span>♡</span><p>MADE FOR YOU<br><small>เป็นตัวเองในแบบที่ชอบ</small></p></div>
+      <div><span>✧</span><p>HANDMADE<br><small data-i18n="benefitHandmade">ใส่ใจในทุกรายละเอียด</small></p></div>
+      <div><span>◇</span><p>THOUGHTFUL DESIGN<br><small data-i18n="benefitDesign">ออกแบบด้วยความตั้งใจ</small></p></div>
+      <div><span>♡</span><p>MADE FOR YOU<br><small data-i18n="benefitYou">เป็นตัวเองในแบบที่ชอบ</small></p></div>
     </section>
 
     <section class="section categories" id="collections">
-      <div class="section-heading"><p class="eyebrow">FIND YOUR FAVORITE</p><h2>เลือกชิ้นที่ใช่ <em>ในแบบคุณ</em></h2><p>เติมประกายเล็ก ๆ ให้ทุกวันพิเศษขึ้น</p></div>
+      <div class="section-heading"><p class="eyebrow">FIND YOUR FAVORITE</p><h2><span data-i18n="categoryTitle">เลือกชิ้นที่ใช่</span> <em data-i18n="categoryEm">ในแบบคุณ</em></h2><p data-i18n="categorySubtitle">เติมประกายเล็ก ๆ ให้ทุกวันพิเศษขึ้น</p></div>
       <div class="category-grid">
-        <a href="#shop" class="category"><div class="category-art necklace">♡</div><b>สร้อยคอ</b><small>NECKLACES</small></a>
-        <a href="#shop" class="category"><div class="category-art ring">◇</div><b>แหวน</b><small>RINGS</small></a>
-        <a href="#shop" class="category"><div class="category-art bracelet">✧</div><b>กำไล</b><small>BRACELETS</small></a>
-        <a href="#shop" class="category"><div class="category-art earrings">✦</div><b>ต่างหู</b><small>EARRINGS</small></a>
+        <a href="#shop" class="category"><div class="category-art necklace">♡</div><b data-i18n="catNecklace">สร้อยคอ</b><small>NECKLACES</small></a>
+        <a href="#shop" class="category"><div class="category-art ring">◇</div><b data-i18n="catRings">แหวน</b><small>RINGS</small></a>
+        <a href="#shop" class="category"><div class="category-art bracelet">✧</div><b data-i18n="catBracelets">กำไล</b><small>BRACELETS</small></a>
+        <a href="#shop" class="category"><div class="category-art earrings">✦</div><b data-i18n="catEarrings">ต่างหู</b><small>EARRINGS</small></a>
       </div>
     </section>
 
     <section class="section products" id="shop">
-      <div class="products-top"><div><p class="eyebrow">CURATED FOR YOU</p><h2>สินค้าขายดี <em>Best sellers</em></h2></div><label class="search-wrap">⌕ <input id="search" placeholder="ค้นหาสินค้า..." oninput="filterProducts()"></label></div>
+      <div class="products-top"><div><p class="eyebrow">CURATED FOR YOU</p><h2><span data-i18n="bestSellerTitle">สินค้าขายดี</span> <em>Best sellers</em></h2></div><label class="search-wrap">⌕ <input id="search" data-i18n-placeholder="searchPlaceholder" placeholder="ค้นหาสินค้า..." oninput="filterProducts()"></label></div>
       <div class="product-grid" id="product-grid">
         <article class="product-card" data-name="rose quartz bracelet กำไลโรสควอตซ์">
           <div class="product-image image-a"><span class="tag">BEST SELLER</span><button class="heart" aria-label="เพิ่มรายการโปรด">♡</button><div class="placeholder-jewel">✿</div></div>
-          <div class="product-info"><div><h3>กำไล Rose Quartz</h3><p>Rose Quartz · Handmade</p></div><strong>฿1,290</strong></div><button class="add-button" onclick="addToCart('กำไล Rose Quartz',1290)">เพิ่มลงตะกร้า</button>
+          <div class="product-info"><div><h3 data-i18n="productRose">กำไล Rose Quartz</h3><p>Rose Quartz · Handmade</p></div><strong>฿1,290</strong></div><button class="add-button" onclick="addToCart('กำไล Rose Quartz',1290)" data-i18n="addCart">เพิ่มลงตะกร้า</button>
         </article>
         <article class="product-card" data-name="ruby necklace สร้อยคอทับทิม">
           <div class="product-image image-b"><button class="heart" aria-label="เพิ่มรายการโปรด">♡</button><div class="placeholder-jewel">◇</div></div>
-          <div class="product-info"><div><h3>สร้อยคอ Ruby Glow</h3><p>Gold tone · Handmade</p></div><strong>฿1,590</strong></div><button class="add-button" onclick="addToCart('สร้อยคอ Ruby Glow',1590)">เพิ่มลงตะกร้า</button>
+          <div class="product-info"><div><h3 data-i18n="productRuby">สร้อยคอ Ruby Glow</h3><p>Gold tone · Handmade</p></div><strong>฿1,590</strong></div><button class="add-button" onclick="addToCart('สร้อยคอ Ruby Glow',1590)" data-i18n="addCart">เพิ่มลงตะกร้า</button>
         </article>
         <article class="product-card" data-name="pink tourmaline ring แหวนพิงก์ทัวร์มาลีน">
           <div class="product-image image-c"><button class="heart" aria-label="เพิ่มรายการโปรด">♡</button><div class="placeholder-jewel">✧</div></div>
-          <div class="product-info"><div><h3>แหวน Pink Tourmaline</h3><p>Pink Tourmaline · Gold</p></div><strong>฿1,390</strong></div><button class="add-button" onclick="addToCart('แหวน Pink Tourmaline',1390)">เพิ่มลงตะกร้า</button>
+          <div class="product-info"><div><h3 data-i18n="productTourmaline">แหวน Pink Tourmaline</h3><p>Pink Tourmaline · Gold</p></div><strong>฿1,390</strong></div><button class="add-button" onclick="addToCart('แหวน Pink Tourmaline',1390)" data-i18n="addCart">เพิ่มลงตะกร้า</button>
         </article>
         <article class="product-card" data-name="floral earrings ต่างหูดอกไม้">
           <div class="product-image image-d"><button class="heart" aria-label="เพิ่มรายการโปรด">♡</button><div class="placeholder-jewel">✿</div></div>
-          <div class="product-info"><div><h3>ต่างหู Floral</h3><p>Flower collection</p></div><strong>฿1,190</strong></div><button class="add-button" onclick="addToCart('ต่างหู Floral',1190)">เพิ่มลงตะกร้า</button>
+          <div class="product-info"><div><h3 data-i18n="productFloral">ต่างหู Floral</h3><p>Flower collection</p></div><strong>฿1,190</strong></div><button class="add-button" onclick="addToCart('ต่างหู Floral',1190)" data-i18n="addCart">เพิ่มลงตะกร้า</button>
         </article>
       </div>
-      <p class="demo-note">* รูปและรายการสินค้าเป็นตัวอย่าง สามารถเปลี่ยนเป็นภาพและสินค้าจริงภายหลังได้</p>
+      <p class="demo-note" data-i18n="demoNote">* รูปและรายการสินค้าเป็นตัวอย่าง สามารถเปลี่ยนเป็นภาพและสินค้าจริงภายหลังได้</p>
     </section>
 
     <section class="collection-banner" id="story">
-      <div class="banner-symbol">✧</div><div><p class="eyebrow">A NEW CHAPTER</p><h2>Made with love,<br><em>worn with confidence.</em></h2><p>ทุกชิ้นมีเรื่องราว และเรื่องราวนั้นเป็นของคุณ</p></div><a href="#shop" class="button button-light">ค้นพบคอลเลกชัน <span>→</span></a>
+      <div class="banner-symbol">✧</div><div><p class="eyebrow">A NEW CHAPTER</p><h2>Made with love,<br><em>worn with confidence.</em></h2><p data-i18n="bannerText">ทุกชิ้นมีเรื่องราว และเรื่องราวนั้นเป็นของคุณ</p></div><a href="#shop" class="button button-light"><span data-i18n="discover">ค้นพบคอลเลกชัน</span> <span>→</span></a>
     </section>
-    <section class="newsletter" id="contact"><p class="eyebrow">STAY IN THE LOOP</p><h2>เรื่องราวดี ๆ ส่งถึงคุณ</h2><p>ติดตามคอลเลกชันใหม่และข่าวสารจาก It's mylife</p><a class="text-link" href="https://www.instagram.com/" target="_blank" rel="noreferrer">ติดตาม Instagram ของเรา ↗</a></section>
+    <section class="newsletter" id="contact"><p class="eyebrow">STAY IN THE LOOP</p><h2 data-i18n="newsletterTitle">เรื่องราวดี ๆ ส่งถึงคุณ</h2><p data-i18n="newsletterText">ติดตามคอลเลกชันใหม่และข่าวสารจาก It's mylife</p><a class="text-link" href="https://www.instagram.com/" target="_blank" rel="noreferrer"><span data-i18n="instagram">ติดตาม Instagram ของเรา</span> ↗</a></section>
   </main>
 
-  <footer><a class="brand" href="#"><span>It's mylife</span><small>J E W E L R Y</small></a><p>Handcrafted with love, made for you.</p><small>© 2026 It's mylife jewelry. All rights reserved.</small></footer>
+  <footer><a class="brand" href="#"><span>It's mylife</span><small>J E W E L R Y</small></a><p data-i18n="footerText">Handcrafted with love, made for you.</p><small>© 2026 It's mylife jewelry. All rights reserved.</small></footer>
 
-  <aside class="cart-drawer" id="cart-drawer" aria-label="ตะกร้าสินค้า"><div class="cart-head"><h2>ตะกร้าสินค้า</h2><button onclick="toggleCart()" aria-label="ปิด">×</button></div><div id="cart-items"><p class="empty-cart">ยังไม่มีสินค้าในตะกร้า</p></div><div class="cart-total"><span>ยอดรวม</span><strong id="cart-total">฿0</strong></div><button class="button checkout" onclick="alert('ระบบสั่งซื้อจะเชื่อมต่อในขั้นตอนถัดไป')">ดำเนินการสั่งซื้อ</button></aside>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="ตะกร้าสินค้า" data-i18n-aria="cartAria"><div class="cart-head"><h2 data-i18n="cartTitle">ตะกร้าสินค้า</h2><button onclick="toggleCart()" aria-label="ปิด">×</button></div><div id="cart-items"><p class="empty-cart"><span data-i18n="emptyCart">ยังไม่มีสินค้าในตะกร้า</span></p></div><div class="cart-total"><span data-i18n="total">ยอดรวม</span><strong id="cart-total">฿0</strong></div><button class="button checkout"  data-i18n="checkout">ดำเนินการสั่งซื้อ</button></aside>
   <div class="scrim" id="scrim" onclick="toggleCart()"></div>
   <script src="app.js"></script>
 </body>

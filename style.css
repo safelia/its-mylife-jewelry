@@ -216,3 +216,8 @@ footer>small{
  footer p{order:2;text-align:left}
  footer>small{order:3;text-align:left}
 }
+
+.language-picker{display:inline-flex;align-items:center;gap:4px;border-left:1px solid #ddd2ce;padding-left:12px;color:#87485b;font-size:13px}
+.language-picker select{border:0;background:transparent;color:inherit;font:500 11px Anuphan,sans-serif;cursor:pointer;outline:none;padding:5px 2px}
+.language-picker select option{background:#fff;color:#29252a}
+@media(max-width:650px){.language-picker{padding-left:7px}.language-picker select{font-size:10px}}
