@@ -60,3 +60,10 @@ Connect the GitHub repository as a Static Site. Build command: blank. Publish di
 ## ข้อจำกัดระบบสั่งซื้อ
 
 เว็บไซต์รุ่นนี้ยังเป็นหน้าร้านแบบ Static: ตะกร้าและรายการโปรดบันทึกในเบราว์เซอร์, แบบฟอร์มจัดส่งสร้างสรุปคำสั่งซื้อให้คัดลอกได้ แต่ยังไม่มีฐานข้อมูลคำสั่งซื้อ, ระบบสมาชิก, การชำระเงินออนไลน์, การแจ้งร้านค้าอัตโนมัติ หรือเชื่อมต่อผู้ให้บริการขนส่งจริง การเปิดใช้ระบบเหล่านี้ต้องเชื่อม Backend, ช่องทางชำระเงิน และบัญชีผู้ให้บริการที่ร้านเลือก
+
+
+## Design refresh — 11 December 2026
+
+The latest storefront refresh uses warm ivory, muted rose, rose berry, champagne gold and deep teal. Gold is used as a fine outline/accent; deep teal is used for contrast and structure; rose berry is used for key actions. All three pages share the same navigation layout, typography and responsive styling.
+
+See `QA-REPORT.md` for the static review, interaction inventory and remaining production limitations.

@@ -1,35 +1,49 @@
-# QA review — It's mylife Jewelry storefront
+# It's mylife Jewelry — QA and Design Review
+Updated: 2026-12-11
 
-Review date: 2026-12-11
+## Design direction
+- Main canvas: warm ivory `#FBF8F4`
+- Brand rose: muted rose `#C76B7D` and deeper rose berry `#A9435B`
+- Metallic accent: champagne gold `#B99A61`
+- Contrast color: deep teal `#344F55` / `#243A40`
+- Gold is reserved for thin borders, separators and small accents; it is not used as large blocks.
+- Deep teal anchors navigation, headings and the footer; rose berry is used for primary actions and key highlights.
+- Typography uses Athiti for Thai UI text, Cormorant Garamond for editorial Latin headings, and DM Sans for small labels.
 
-## Pages reviewed
-- `index.html` — storefront home, featured products, category links, search, cart and checkout summary.
-- `category.html` — five collections, 20 products per collection, collection search/sort, favorites and cart.
-- `custom.html` — gemstone bracelet designer, size rules, bead placement, reset and local save.
+## Pages updated
+1. `index.html` — home, hero banner, categories, featured products, cart, checkout summary, wishlist, order guide and FAQ.
+2. `category.html` — five category tabs, 20 products per category, product search, sort options, wishlist and shopping cart.
+3. `custom.html` — gemstone bracelet designer, stone selection, bead sizing, wrist sizing, drag/drop bead editing, reset and save design.
 
-## Changes in this revision
-- One shared navigation design across all three pages, with matching Athiti typography, balanced spacing and restrained gold borders.
-- Consistent footer/navigation on every page.
-- Refined ivory, blush and muted-gold visual system with a new decorative frame asset.
-- Persistent wishlist shared between the home and category pages; favorite badges reflect saved items.
-- Cart count badges and shared cart data across the home/category/custom pages.
-- Category search and sorting by featured, price ascending, price descending and name.
-- Order guide and FAQ in Thai, English and Chinese.
-- Corrected empty-cart shipping calculation so an empty bag does not show a delivery fee.
-- Cache-busted CSS and JS URLs to avoid old browser-cached files.
+## Visual improvements
+- Rebuilt the shared navigation layout and mobile menu on all three pages.
+- Applied consistent rounded corners, spacing, typography, text contrast and muted-gold outlines.
+- Replaced the homepage hero image reference with the local `assets/homepage-jewelry-banner.webp` file, so the banner does not depend on an external image URL.
+- Refined category cards, product cards, collection banner, FAQ, cart, checkout modal and custom designer panels.
+- Added responsive layout rules for desktop, tablet and mobile.
+- Updated cache-busting query strings so browsers request the new stylesheet and scripts.
 
-## Checks completed
-- JavaScript syntax check passed for `app.js`, `custom-page.js` and the category page's inline script.
-- No duplicate HTML IDs found on the three main pages.
-- All three pages contain the unified header and a footer.
-- All six main navigation links exist on each page.
-- All local catalog image references exist.
-- All embedded image data URLs decode successfully.
-- Catalog contains 20 entries in each of the five categories (100 product entries total).
-- No broken local HTML links found.
+## Interaction review
+- Homepage product add-to-cart controls call `addToCart`.
+- Homepage wishlist buttons add/remove items and persist the list in local storage.
+- Cart drawer supports open/close, quantity changes, removal and checkout entry.
+- Checkout validates that the cart is not empty, collects delivery information and creates a copyable order summary.
+- Category page supports category switching, product search, price/name sorting, wishlist, add-to-cart and cart quantity/removal controls.
+- Custom designer supports stone selection, bead size, wrist size, bead replacement/drag placement, reset and local save.
+- The custom-page cart icon navigates to the homepage and opens the existing cart.
+- Escape closes open drawers/modal where supported; mobile navigation closes after selecting a page link.
 
-## Important limits
-This is still a static storefront. Cart and wishlist are stored in the visitor's browser. The delivery form creates a copyable order summary; it does not create a server-side order, take online payment, notify the shop automatically, or book a courier. Those functions require a backend, a selected payment provider and shipping-provider credentials. Product catalog photos are illustrative and some designs reuse catalog images; replace them with the exact product photos before taking real orders.
+## Static checks
+- `node --check` passed for `app.js` and `custom-page.js`.
+- `node --check` passed for the category page's inline JavaScript.
+- No duplicate element IDs detected on the three pages.
+- All local image paths referenced by HTML/CSS/catalog exist.
+- All same-page hash links point to existing IDs.
+- Each page has the same six primary navigation destinations.
+- Catalog contains 20 products in each of five categories (100 catalog entries total).
 
-## Test scope
-The code and static assets were audited. A full live browser test against the deployed Render site was not possible from this editing environment. Upload this package to the GitHub repository and verify the deployed pages and checkout flow before opening the store to customers.
+## Important limitations
+This project is still a static storefront. Cart and wishlist data are stored in the visitor's browser. Checkout prepares a copyable order summary; it does not create a server-side order, accept payment, notify the shop, or create a courier booking. Those require a backend and accounts/API credentials for the selected payment and shipping providers. Some catalog items are illustrative images; confirm exact product photos, descriptions, stock and prices before selling.
+
+## Live-site test status
+Source and static assets were checked. A live browser automation session against the deployed Render URL was not available in this editing environment, so this report does not claim a completed end-to-end test on the public site. After upload, verify the deployed homepage, category page, cart, checkout summary and custom designer on desktop and mobile.
