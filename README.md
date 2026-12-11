@@ -76,3 +76,11 @@ The homepage now uses a locally stored jewelry still-life photograph in `assets/
 ## แก้ไขภาพแบนเนอร์หน้าแรก (V7)
 ภาพแบนเนอร์หน้าแรกถูกฝังไว้ใน `index.html` โดยตรงแล้ว จึงไม่ต้องโหลดจากโฟลเดอร์ `assets` และไม่ควรเกิดไอคอนรูปเสียจากการอัปโหลดไฟล์ภาพแยกไม่ครบ
 **สำคัญ:** ให้อัปโหลดและ Commit ไฟล์ทั้งหมดจาก ZIP นี้ลงใน root ของ GitHub repository เดิม โดยแทนที่ `index.html` เดิม แล้วรอ Render deploy ใหม่
+
+
+## V8 — Luxe visual refinement
+- ปรับโทนรวมให้เข้ากับภาพเครื่องประดับจริง: ivory, ruby wine, dusty rose และ champagne gold
+- ตัดสีน้ำเงิน/ฟ้าและ gradient เก่าที่ขัดกับภาพออกจากส่วนหลัก
+- ปรับพื้นหลัง ตัวอักษร ปุ่ม ขอบโค้งมน การ์ดสินค้า หมวดหมู่ แถบจุดเด่น ตะกร้า และ footer ให้เป็นระบบสีเดียวกัน
+- คงภาพแบนเนอร์ที่ฝังไว้ใน `index.html` เพื่อไม่ให้รูปหายจากการอัปโหลด assets
+- เพิ่ม cache-busting ให้ CSS โหลดเวอร์ชันใหม่
