@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Athiti:wght@300;400;500;600;700&family=Bebas+Neue&family=Ma+Shan+Zheng&family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=cart-checkout-20261211">
+  <link rel="stylesheet" href="style.css?v=cart-drawer-luxe-20261211">
 
 </head>
 <body>
@@ -20,7 +20,11 @@
     <nav class="nav">
       <a class="active" href="#home" data-i18n="navHome">หน้าแรก</a><a href="#shop" data-i18n="navShop">สินค้า</a><a href="custom.html" data-i18n="navCustom">ออกแบบกำไล</a><a href="#collections" data-i18n="navCollections">คอลเลกชัน</a><a href="#story" data-i18n="navStory">เรื่องราวของเรา</a><a href="#contact" data-i18n="navContact">ติดต่อเรา</a>
     </nav>
-    <div class="header-actions"><label class="language-picker" aria-label="Language"><span class="language-label">LANGUAGE</span><select id="language-select" onchange="setLanguage(this.value)" aria-label="Language"><option value="th">TH</option><option value="en">EN</option><option value="zh">中文</option></select></label><button aria-label="ค้นหา" data-i18n-aria="searchAria" onclick="document.getElementById('search').focus()">⌕</button><button aria-label="ตะกร้าสินค้า" data-i18n-aria="cartAria" onclick="toggleCart()">♡ <b id="cart-count">0</b></button></div>
+    <div class="header-actions"><label class="language-picker" aria-label="Language"><span class="language-label">LANGUAGE</span><select id="language-select" onchange="setLanguage(this.value)" aria-label="Language"><option value="th">TH</option><option value="en">EN</option><option value="zh">中文</option></select></label><button aria-label="ค้นหา" data-i18n-aria="searchAria" onclick="document.getElementById('search').focus()">⌕</button><span class="favorite-indicator" aria-label="รายการโปรด" title="รายการโปรด">♡ <b>1</b></span>
+      <button class="cart-icon-button" type="button" aria-label="เปิดตะกร้าสินค้า" data-i18n-aria="cartAria" onclick="toggleCart()" title="ตะกร้าสินค้า">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1.25"/><circle cx="18" cy="20" r="1.25"/></svg>
+        <b id="cart-count">0</b>
+      </button></div>
   </header>
 
   <main>
@@ -87,7 +91,7 @@
   <footer><a class="brand" href="#"><span>It's mylife</span><small>J E W E L R Y</small></a><p data-i18n="footerText">Handcrafted with love, made for you.</p><small>© 2026 It's mylife jewelry. All rights reserved.</small></footer>
 
   <aside class="cart-drawer" id="cart-drawer" aria-label="ตะกร้าสินค้า" data-i18n-aria="cartAria">
-    <div class="cart-head"><h2 data-i18n="cartTitle">ตะกร้าสินค้า</h2><button onclick="toggleCart()" aria-label="ปิด">×</button></div>
+    <div class="cart-head"><div class="cart-heading-group"><span class="cart-eyebrow">IT'S MYLIFE JEWELRY</span><h2 data-i18n="cartTitle">ตะกร้าสินค้า</h2></div><button onclick="toggleCart()" aria-label="ปิด" title="ปิดตะกร้า">×</button></div>
     <div id="cart-items"><p class="empty-cart">ยังไม่มีสินค้าในตะกร้า</p></div>
     <div class="cart-calculation">
       <div><span>ยอดสินค้า</span><strong id="cart-subtotal">฿0</strong></div>
