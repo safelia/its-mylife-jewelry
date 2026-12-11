@@ -40,7 +40,9 @@ function applySizeRules(){
 }
 function countBeads(){return Math.max(8,Math.round(wristSize*10/beadSize));}
 function setText(){
- const t=TXT[language]; document.documentElement.lang=language==="zh"?"zh-CN":language;
+ const t=TXT[language];
+ document.querySelectorAll(".unified-header .nav a[data-th],.site-footer nav a[data-th]").forEach(a=>a.textContent=a.dataset[language]||a.dataset.th);
+ document.documentElement.lang=language==="zh"?"zh-CN":language;
  const ids={"back-home":"back","nav-custom":"nav","page-title":"title","page-desc":"desc","stones-title":"stones","stones-desc":"stonesDesc","drag-instruction":"drag","bead-title":"bead","bead-desc":"beadDesc","wrist-title":"wrist","wrist-desc":"wristDesc","preview-title":"preview","center-hint":"center","meta-count-label":"count","meta-size-label":"size","meta-wrist-label":"circ","selected-label":"selected","preview-note":"note"};
  Object.entries(ids).forEach(([id,key])=>{const el=document.getElementById(id);if(el){if(id==="drag-instruction")el.innerHTML=`<span>↗</span> ${t[key]}`;else el.innerHTML=t[key];}});
  document.getElementById("reset-design").textContent=t.reset;
@@ -187,3 +189,16 @@ setText();
 assignments=Array(countBeads()).fill(null);
 applySizeRules();
 renderBracelet();
+
+// Keep the shared header badges in sync with the shopping bag and saved favorites.
+(function(){
+ try{
+  const wishlist=JSON.parse(localStorage.getItem("its-mylife-wishlist-v1")||"[]");
+  const cart=JSON.parse(localStorage.getItem("its-mylife-cart-v2")||"[]");
+  const fav=document.getElementById("custom-wishlist-count");
+  const bag=document.getElementById("custom-cart-count");
+  if(fav)fav.textContent=Array.isArray(wishlist)?wishlist.length:0;
+  if(bag)bag.textContent=Array.isArray(cart)?cart.reduce((n,x)=>n+(Number(x.qty)||0),0):0;
+ }catch(e){}
+ document.querySelectorAll(".unified-header .nav a").forEach(a=>a.addEventListener("click",()=>{document.body.classList.remove("nav-open");document.querySelector(".menu-toggle")?.setAttribute("aria-expanded","false")}));
+})();
