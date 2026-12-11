@@ -1,0 +1,6 @@
+let cart=[];
+function addToCart(name,price){const found=cart.find(x=>x.name===name);if(found)found.qty++;else cart.push({name,price,qty:1});renderCart();document.getElementById('cart-drawer').classList.add('open');document.getElementById('scrim').classList.add('show')}
+function renderCart(){document.getElementById('cart-count').textContent=cart.reduce((n,x)=>n+x.qty,0);document.getElementById('cart-items').innerHTML=cart.length?cart.map(x=>`<div class="cart-item"><span>${x.name} × ${x.qty}</span><strong>฿${(x.price*x.qty).toLocaleString('th-TH')}</strong></div>`).join(''):'<p class="empty-cart">ยังไม่มีสินค้าในตะกร้า</p>';document.getElementById('cart-total').textContent='฿'+cart.reduce((n,x)=>n+x.price*x.qty,0).toLocaleString('th-TH')}
+function toggleCart(){document.getElementById('cart-drawer').classList.toggle('open');document.getElementById('scrim').classList.toggle('show')}
+function filterProducts(){const q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('.product-card').forEach(c=>c.style.display=c.dataset.name.includes(q)?'':'none')}
+document.querySelectorAll('.heart').forEach(b=>b.addEventListener('click',()=>{b.textContent=b.textContent==='♡'?'♥':'♡';b.style.color='#b34460'}));
