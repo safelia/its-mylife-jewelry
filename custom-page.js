@@ -5,7 +5,7 @@ const copy = {
     back:"กลับหน้าร้าน",nav:"ออกแบบกำไล",kicker:"THE GEMSTONE ATELIER",
     title:'สร้างกำไลที่เป็น<span>คุณ</span>',subtitle:"เลือกหินที่ชอบ กำหนดขนาด แล้วชมแบบกำไลของคุณได้ทันที",
     stoneHeading:"เลือกอัญมณี",stoneCaption:"เลือกได้หลายชนิด เพื่อสร้างคู่สีในแบบคุณ",
-    selectionNote:"เลือกหินเพื่อใช้งาน แล้วลากไปวางบนเม็ดกำไลแต่ละตำแหน่ง (มือถือ: แตะหิน แล้วแตะเม็ดที่ต้องการเปลี่ยน)",
+    selectionNote:"วิธีใช้: กดเม็ดหินด้านซ้ายค้างไว้ แล้วลากไปปล่อยบนเม็ดกำไลทีละเม็ด",
     sizeHeading:"เลือกขนาดเม็ดหิน",sizeCaption:"ขนาดเม็ดหินมีผลต่อสัดส่วนและจำนวนเม็ด",
     wristHeading:"เลือกขนาดข้อมือ",wristCaption:"เลือกขนาดที่ใส่สบาย",
     overline:"YOUR DESIGN, YOUR STORY",live:"LIVE PREVIEW",
@@ -20,7 +20,7 @@ const copy = {
     back:"Back to shop",nav:"Custom bracelet",kicker:"THE GEMSTONE ATELIER",
     title:'Create a bracelet that is <span>you</span>',subtitle:"Choose your gemstones and sizes, then see your design come to life.",
     stoneHeading:"Choose your gemstones",stoneCaption:"Mix and match stones to create your own color story.",
-    selectionNote:"Select a gemstone, then drag it onto any bead. On mobile: tap a gemstone, then tap a bead to replace it.",
+    selectionNote:"How to use: hold a gemstone on the left, drag it, then drop it onto an individual bracelet bead.",
     sizeHeading:"Choose bead size",sizeCaption:"Bead size changes the look and estimated bead count.",
     wristHeading:"Choose wrist size",wristCaption:"Select the fit that feels comfortable.",
     overline:"YOUR DESIGN, YOUR STORY",live:"LIVE PREVIEW",
@@ -87,6 +87,9 @@ function setCustomLanguage(next){
     btn.querySelector("b").textContent=gemNames[id][lang];
   });
   document.getElementById("language-select").value=lang;
+  const dragHint=document.getElementById("drag-hint-text");
+  if(dragHint) dragHint.textContent = lang==="th" ? "ลากหินจากด้านซ้ายมาวางบนเม็ดกำไลทีละเม็ด" : (lang==="zh" ? "将左侧宝石拖到手链上的单颗珠子" : "Drag a gemstone from the left onto an individual bead");
+
   renderBracelet();
 }
 function estimatedCount(){
@@ -138,7 +141,7 @@ function renderBracelet(){
     btn.classList.toggle("selected",active);
     btn.classList.toggle("painting",id===activeGem);
     btn.setAttribute("aria-pressed",String(id===activeGem));
-    btn.draggable=true;
+    btn.draggable=false;
     btn.querySelector("em").textContent=id===activeGem?"●":(active?"✓":"＋");
   });
   document.querySelectorAll("[data-size]").forEach(btn=>btn.classList.toggle("active",Number(btn.dataset.size)===beadSize));
@@ -196,4 +199,94 @@ document.getElementById("save-design").addEventListener("click",()=>{
   }));
   feedback.textContent=copy[lang].saved;
 });
+
+// Reliable drag-and-drop: pointer events work with mouse, pen and touch.
+// This avoids depending on native HTML5 drag support for buttons.
+let gemstonePointerDrag = null;
+let dragGhost = null;
+let suppressGemClick = false;
+
+function makeDragGhost(gemId, x, y) {
+  if (dragGhost) dragGhost.remove();
+  dragGhost = document.createElement("div");
+  dragGhost.className = "gem-drag-ghost";
+  dragGhost.innerHTML = `<i class="gem-dot ${gemId}"></i><span>${gemNames[gemId][lang]}</span>`;
+  dragGhost.style.left = x + "px";
+  dragGhost.style.top = y + "px";
+  document.body.appendChild(dragGhost);
+}
+function moveDragGhost(x, y) {
+  if (!dragGhost) return;
+  dragGhost.style.left = x + "px";
+  dragGhost.style.top = y + "px";
+}
+function finishGemstonePointerDrag(event) {
+  if (!gemstonePointerDrag) return;
+  const drag = gemstonePointerDrag;
+  gemstonePointerDrag = null;
+  if (dragGhost) { dragGhost.remove(); dragGhost = null; }
+  document.querySelectorAll(".bracelet-bead.drop-target").forEach(el=>el.classList.remove("drop-target"));
+  if (drag.moved) {
+    suppressGemClick = true;
+    const target = document.elementFromPoint(event.clientX, event.clientY);
+    const bead = target && target.closest ? target.closest(".bracelet-bead") : null;
+    if (bead) {
+      paintBead(Number(bead.dataset.index), drag.gemId);
+      const status = document.getElementById("custom-drag-status");
+      if (status) status.textContent = lang==="th" ? `เปลี่ยนเม็ดที่ ${Number(bead.dataset.index)+1} เป็น${gemNames[drag.gemId].th}แล้ว` : (lang==="zh" ? `已将第 ${Number(bead.dataset.index)+1} 颗珠子更换为${gemNames[drag.gemId].zh}` : `Bead ${Number(bead.dataset.index)+1} changed to ${gemNames[drag.gemId].en}.`);
+    } else {
+      const status = document.getElementById("custom-drag-status");
+      if (status) status.textContent = lang==="th" ? "ปล่อยหินบนเม็ดวงกลมของกำไล เพื่อเปลี่ยนเฉพาะเม็ดนั้น" : (lang==="zh" ? "请将宝石放在手链上的圆珠位置。" : "Drop the gemstone directly onto a bracelet bead.");
+    }
+    window.setTimeout(()=>{ suppressGemClick = false; }, 80);
+  }
+}
+document.getElementById("gemstone-choices").addEventListener("pointerdown", event=>{
+  const card = event.target.closest(".gem-choice");
+  if (!card) return;
+  const gemId = card.dataset.stone;
+  gemstonePointerDrag = {
+    gemId,
+    startX:event.clientX,
+    startY:event.clientY,
+    moved:false,
+    pointerId:event.pointerId
+  };
+  activeGem = gemId;
+  try { card.setPointerCapture(event.pointerId); } catch (_) {}
+});
+document.addEventListener("pointermove", event=>{
+  if (!gemstonePointerDrag) return;
+  const drag = gemstonePointerDrag;
+  if (event.pointerId !== drag.pointerId) return;
+  const distance = Math.hypot(event.clientX-drag.startX,event.clientY-drag.startY);
+  if (!drag.moved && distance > 7) {
+    drag.moved = true;
+    makeDragGhost(drag.gemId,event.clientX,event.clientY);
+    document.body.classList.add("gemstone-dragging");
+  }
+  if (drag.moved) {
+    event.preventDefault();
+    moveDragGhost(event.clientX,event.clientY);
+    const under = document.elementFromPoint(event.clientX,event.clientY);
+    const bead = under && under.closest ? under.closest(".bracelet-bead") : null;
+    document.querySelectorAll(".bracelet-bead.drop-target").forEach(el=>{if(el!==bead)el.classList.remove("drop-target");});
+    if (bead) bead.classList.add("drop-target");
+  }
+},{passive:false});
+document.addEventListener("pointerup", event=>{
+  if (!gemstonePointerDrag || event.pointerId!==gemstonePointerDrag.pointerId) return;
+  finishGemstonePointerDrag(event);
+  document.body.classList.remove("gemstone-dragging");
+});
+document.addEventListener("pointercancel", event=>{
+  if (!gemstonePointerDrag || event.pointerId!==gemstonePointerDrag.pointerId) return;
+  gemstonePointerDrag=null;
+  if(dragGhost){dragGhost.remove();dragGhost=null;}
+  document.body.classList.remove("gemstone-dragging");
+});
+document.getElementById("gemstone-choices").addEventListener("click", event=>{
+  if (suppressGemClick) { event.preventDefault(); event.stopImmediatePropagation(); suppressGemClick=false; }
+},true);
+
 setCustomLanguage(lang);
