@@ -682,3 +682,33 @@ body.checkout-open{overflow:hidden}
   .checkout-summary{padding:15px;border-radius:12px}
   .checkout-submit{min-height:51px;border-radius:10px}
 }
+
+
+/* Hide visible scrollbars in the shipping dialog while keeping scrolling usable */
+.checkout-modal,
+.checkout-card,
+.checkout-fields,
+.order-result{
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+}
+.checkout-modal::-webkit-scrollbar,
+.checkout-card::-webkit-scrollbar,
+.checkout-fields::-webkit-scrollbar,
+.order-result::-webkit-scrollbar{
+  width:0;
+  height:0;
+  display:none;
+}
+/* Keep the modal visually balanced and avoid a scrollbar gutter */
+.checkout-modal{scrollbar-gutter:auto}
+.checkout-card{
+  scrollbar-gutter:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+}
+/* On shorter screens, scroll the form naturally without showing a track */
+@media(max-height:760px){
+  .checkout-modal{align-items:flex-start}
+  .checkout-card{max-height:calc(100dvh - 24px)}
+}
