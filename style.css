@@ -2496,3 +2496,145 @@ footer {
   .hero-copy { margin-bottom: 38px !important; }
   .checkout-modal { align-items: flex-start !important; }
 }
+
+
+/* V10 — refined craftsmanship strip + cohesive micro-interactions */
+.benefits {
+  width: min(1060px, calc(100% - 48px)) !important;
+  margin: 22px auto 12px !important;
+  padding: 18px 18px !important;
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 0 !important;
+  background: #fffdfa !important;
+  border: 1px solid #e7d8c5 !important;
+  border-radius: 20px !important;
+  box-shadow: 0 8px 24px rgba(65, 39, 34, .045) !important;
+}
+.benefits > div {
+  min-width: 0;
+  justify-content: center;
+  gap: 12px !important;
+  padding: 7px 15px;
+  transition: background .25s ease, transform .25s ease;
+}
+.benefits > div + div { border-left: 1px solid #eee4d8; }
+.benefits > div:hover {
+  background: #fcf5f0;
+  transform: translateY(-2px);
+  border-radius: 12px;
+}
+.benefits > div > span {
+  flex: 0 0 auto;
+  width: 37px; height: 37px;
+  display: grid; place-items: center;
+  border: 1px solid #e8d3b5;
+  border-radius: 50%;
+  background: #fffaf4;
+  color: #b48a51 !important;
+  font-size: 19px !important;
+}
+.benefits p {
+  color: #5c343b !important;
+  font-size: 9px !important;
+  line-height: 1.45 !important;
+  letter-spacing: .12em !important;
+}
+.benefits small {
+  display: inline-block;
+  margin-top: 3px;
+  color: #796a66 !important;
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+  letter-spacing: 0 !important;
+}
+
+/* Buttons, links, cards and controls feel responsive without being flashy */
+a, button, .product-card, .category, .stone-option, .choice-row button,
+.category-tabs a, .header-icon-link, .favorite-indicator, .cart-icon-button {
+  -webkit-tap-highlight-color: transparent;
+}
+button, .button, .add-button, .category-tabs a, .stone-option,
+.choice-row button, .wrist-row button {
+  transition:
+    color .22s ease,
+    background-color .22s ease,
+    border-color .22s ease,
+    box-shadow .22s ease,
+    transform .22s cubic-bezier(.2,.75,.25,1),
+    opacity .22s ease !important;
+}
+button:active, .button:active, .add-button:active,
+.category-tabs a:active, .stone-option:active,
+.choice-row button:active, .wrist-row button:active {
+  transform: scale(.975) !important;
+}
+.product-card, .category, .category-grid-photo .category-art,
+.product-image img, .category-page-grid .product-image img {
+  transition: transform .35s cubic-bezier(.2,.75,.25,1), box-shadow .3s ease !important;
+}
+.product-card:hover, .category:hover { transform: translateY(-4px); }
+.product-image img:hover, .category-page-grid .product-image img:hover {
+  transform: scale(1.035);
+}
+input, select, textarea {
+  transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease !important;
+}
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+  outline: 2px solid #c29a63;
+  outline-offset: 3px;
+}
+
+/* Page entrance/exit is controlled by transition.js */
+html.page-transition-enabled body {
+  animation: pageEnter .32s ease both;
+}
+html.page-transition-enabled body.page-leaving {
+  animation: pageLeave .16s ease both;
+  pointer-events: none;
+}
+@keyframes pageEnter {
+  from { opacity: .72; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pageLeave {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: .65; transform: translateY(-3px); }
+}
+
+@media (max-width: 600px) {
+  .benefits {
+    width: calc(100% - 24px) !important;
+    margin: 14px auto 8px !important;
+    padding: 9px 5px !important;
+    border-radius: 15px !important;
+    grid-template-columns: repeat(3, minmax(0,1fr)) !important;
+  }
+  .benefits > div {
+    padding: 7px 3px !important;
+    gap: 5px !important;
+  }
+  .benefits > div + div { border-left: 1px solid #eee4d8; }
+  .benefits > div > span {
+    width: 29px !important; height: 29px !important;
+    font-size: 15px !important;
+  }
+  .benefits p {
+    font-size: 7px !important;
+    line-height: 1.35 !important;
+    letter-spacing: .07em !important;
+  }
+  .benefits small {
+    font-size: 9px !important;
+    line-height: 1.35 !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

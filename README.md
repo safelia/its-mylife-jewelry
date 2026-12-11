@@ -84,3 +84,10 @@ The homepage now uses a locally stored jewelry still-life photograph in `assets/
 - ปรับพื้นหลัง ตัวอักษร ปุ่ม ขอบโค้งมน การ์ดสินค้า หมวดหมู่ แถบจุดเด่น ตะกร้า และ footer ให้เป็นระบบสีเดียวกัน
 - คงภาพแบนเนอร์ที่ฝังไว้ใน `index.html` เพื่อไม่ให้รูปหายจากการอัปโหลด assets
 - เพิ่ม cache-busting ให้ CSS โหลดเวอร์ชันใหม่
+
+
+## V10 — Benefits strip and transitions
+- Refined the three craftsmanship/benefit items into a balanced, compact panel with subtle gold dividers and matching typography.
+- Added gentle hover, press, focus, and page-entry/page-exit transitions.
+- Honors the device's reduced-motion accessibility preference.
+- Added `transition.js`; keep it in the project root when uploading.
