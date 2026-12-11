@@ -8,7 +8,7 @@
   <title>It's mylife jewelry | Handmade with love</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -19,7 +19,7 @@
     <nav class="nav">
       <a class="active" href="#home" data-i18n="navHome">หน้าแรก</a><a href="#shop" data-i18n="navShop">สินค้า</a><a href="#collections" data-i18n="navCollections">คอลเลกชัน</a><a href="#story" data-i18n="navStory">เรื่องราวของเรา</a><a href="#contact" data-i18n="navContact">ติดต่อเรา</a>
     </nav>
-    <div class="header-actions"><label class="language-picker" aria-label="Select language"><span>文</span><select id="language-select" onchange="setLanguage(this.value)"><option value="th">TH</option><option value="en">EN</option><option value="zh">中文</option></select></label><button aria-label="ค้นหา" data-i18n-aria="searchAria" onclick="document.getElementById('search').focus()">⌕</button><button aria-label="ตะกร้าสินค้า" data-i18n-aria="cartAria" onclick="toggleCart()">♡ <b id="cart-count">0</b></button></div>
+    <div class="header-actions"><label class="language-picker" aria-label="เลือกภาษา"><span class="language-icon">文</span><span class="language-label">ภาษา</span><select id="language-select" onchange="setLanguage(this.value)" aria-label="เลือกภาษา"><option value="th">TH</option><option value="en">EN</option><option value="zh">中文</option></select></label><button aria-label="ค้นหา" data-i18n-aria="searchAria" onclick="document.getElementById('search').focus()">⌕</button><button aria-label="ตะกร้าสินค้า" data-i18n-aria="cartAria" onclick="toggleCart()">♡ <b id="cart-count">0</b></button></div>
   </header>
 
   <main>
