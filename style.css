@@ -1514,3 +1514,37 @@ body .atelier-panel,body .atelier-preview{color:#403235}
   #cart-drawer .cart-total{padding:18px 24px 12px !important}
   #cart-drawer .checkout{width:calc(100% - 48px) !important;margin:0 24px 24px !important}
 }
+
+
+/* HOMEPAGE HERO — use the customer's supplied jewelry photograph */
+.hero{
+  position:relative !important;
+  isolation:isolate !important;
+  background:
+    linear-gradient(90deg,
+      rgba(255,249,246,.98) 0%,
+      rgba(255,247,244,.94) 30%,
+      rgba(255,239,237,.76) 43%,
+      rgba(255,230,230,.10) 66%,
+      rgba(90,28,42,.05) 100%),
+    url("assets/homepage-jewelry-banner.webp") center 48% / cover no-repeat !important;
+}
+.hero-copy{
+  background:linear-gradient(90deg,rgba(255,250,248,.34),rgba(255,250,248,0)) !important;
+}
+.hero-art{
+  background:transparent !important;
+  min-height:530px !important;
+}
+.hero-art::before,.hero-art::after,
+.hero-art .halo,.hero-art .gem,.hero-art .hero-caption{
+  display:none !important;
+}
+@media(max-width:760px){
+  .hero{
+    background:
+      linear-gradient(180deg,rgba(255,247,244,.95) 0%,rgba(255,247,244,.82) 42%,rgba(80,24,39,.04) 100%),
+      url("assets/homepage-jewelry-banner.webp") 62% center / cover no-repeat !important;
+  }
+  .hero-art{min-height:220px !important}
+}
