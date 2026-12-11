@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: its-mylife-jewelry
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
+    pullRequestPreviewsEnabled: true
