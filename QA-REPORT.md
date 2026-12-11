@@ -65,3 +65,12 @@ Source and static assets were checked. A live browser automation session against
 ## Solid-color correction
 - Removed gradient treatments from the active site palette overrides at the user's request.
 - Current palette uses flat solid blocks: deep blue, sky blue accents, white, nude and blush pink. Champagne gold remains a thin border accent.
+
+
+## Latest visual correction
+- Replaced `assets/homepage-jewelry-banner.webp` with the exact second image uploaded in the latest user message (2048 × 682 WEBP).
+- Corrected hero image stacking so the photo is a full-bleed visible layer behind the copy panel; removed decorative overlays that obscured the supplied photograph.
+- Reworked category cards into consistent rounded photo tiles with restrained champagne-gold outlines and balanced spacing.
+- Kept the palette as solid fills (deep blue, sky-blue accents, white, nude and blush pink); no gradient backgrounds were added in this pass.
+- Static validation: local HTML asset references checked; one remaining match is a JavaScript template expression in `category.html`, not a literal missing file. `node --check` passed for `app.js`, `category-inline.js`, and `custom-page.js`.
+- Browser-based click-through / payment-provider testing has not been performed. Checkout in this project remains a front-end order flow and does not itself charge cards or create courier bookings.
