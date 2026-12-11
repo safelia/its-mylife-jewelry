@@ -71,3 +71,8 @@ See `QA-REPORT.md` for the static review, interaction inventory and remaining pr
 
 ### Hero image fix
 The homepage now uses a locally stored jewelry still-life photograph in `assets/homepage-jewelry-banner.webp`. The CSS explicitly layers the image, overlay, and text so the hero photograph remains visible. The brighter rose/ivory/teal/gold palette is shared across the storefront pages.
+
+
+## แก้ไขภาพแบนเนอร์หน้าแรก (V7)
+ภาพแบนเนอร์หน้าแรกถูกฝังไว้ใน `index.html` โดยตรงแล้ว จึงไม่ต้องโหลดจากโฟลเดอร์ `assets` และไม่ควรเกิดไอคอนรูปเสียจากการอัปโหลดไฟล์ภาพแยกไม่ครบ
+**สำคัญ:** ให้อัปโหลดและ Commit ไฟล์ทั้งหมดจาก ZIP นี้ลงใน root ของ GitHub repository เดิม โดยแทนที่ `index.html` เดิม แล้วรอ Render deploy ใหม่
