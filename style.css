@@ -390,3 +390,98 @@ body.gemstone-dragging *{user-select:none!important;-webkit-user-select:none!imp
   .bracelet-bead,.gem-choice,.gem-drag-ghost{transition:none!important}
   .bracelet-bead.bead-changed{animation:none!important}
 }
+
+
+/* Complete Custom Atelier page rebuild */
+.custom-page{margin:0;background:#f5eee9;color:#302a29;font-family:"Athiti",sans-serif}
+.custom-page *{box-sizing:border-box}
+.atelier-header{height:78px;padding:0 clamp(22px,5vw,78px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:#fffdfa;border-bottom:1px solid #e9dfd8}
+.atelier-logo{text-decoration:none;color:#7e3f4c;display:flex;flex-direction:column;gap:2px;width:max-content}
+.atelier-logo span{font:600 21px "Cormorant Garamond",serif;letter-spacing:.22em}
+.atelier-logo small{font:9px "DM Sans";letter-spacing:.25em;color:#9b8580}
+.atelier-header nav{display:flex;gap:34px}
+.atelier-header nav a{text-decoration:none;color:#766b68;font-size:14px;padding:9px 0}
+.atelier-header nav a.current{color:#8e4e5a;border-bottom:1px solid #8e4e5a}
+.lang-switch{justify-self:end;display:flex;align-items:center;gap:10px;color:#a08e88;font:9px "DM Sans";letter-spacing:.12em}
+.lang-switch select{border:1px solid #e4d8d0;background:#fffdfa;color:#6d5557;padding:8px 10px;font:11px "DM Sans";outline:none}
+.atelier-main{max-width:1420px;margin:auto;padding:46px clamp(20px,5vw,72px) 80px}
+.atelier-heading{display:flex;justify-content:space-between;align-items:end;padding-bottom:25px;margin-bottom:28px;border-bottom:1px solid #dfd2ca}
+.atelier-kicker{font:500 9px "DM Sans";letter-spacing:.23em;color:#a27e7d;margin:0 0 9px}
+.atelier-heading h1{font:500 clamp(34px,4vw,49px)/1.05 "Athiti",sans-serif;margin:0;color:#332b2b}
+.atelier-heading h1 span{color:#9c6470;margin-left:12px;font:italic 500 .9em "Cormorant Garamond",serif}
+.atelier-heading>div:first-child>p:last-child{color:#897d79;font-size:14px;margin:9px 0 0}
+.heading-index{text-align:right;font:9px "DM Sans";letter-spacing:.18em;color:#b49b94;line-height:1.8}
+.heading-index b{color:#80555a;font-weight:500}
+.atelier-layout{display:grid;grid-template-columns:minmax(320px,.82fr) minmax(500px,1.18fr);gap:24px;align-items:start}
+.atelier-sidebar{display:flex;flex-direction:column;gap:16px}
+.atelier-panel,.atelier-preview{background:#fffdfa;border:1px solid #e7dcd5;box-shadow:0 8px 28px #6b4c4010}
+.atelier-panel{padding:21px 22px}
+.panel-title{display:flex;gap:13px;align-items:flex-start;margin-bottom:17px}
+.panel-title>span{font:11px "DM Sans";letter-spacing:.12em;color:#a36e75;border-right:1px solid #e4d5ce;padding:3px 13px 3px 0;min-width:34px}
+.panel-title h2{font:500 19px "Athiti";margin:0;color:#3b3030}
+.panel-title p{font-size:12px;color:#a0938e;margin:1px 0 0}
+.stone-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stone-option{display:flex;align-items:center;gap:10px;min-width:0;padding:10px 9px;background:#fff;border:1px solid #e7ddd7;text-align:left;cursor:grab;color:#463b39;min-height:60px;touch-action:none;user-select:none;-webkit-user-select:none}
+.stone-option:active{cursor:grabbing}
+.stone-option.active{border-color:#a56c78;background:#faf1ef}
+.stone-option>span{display:flex;flex-direction:column;min-width:0;flex:1}
+.stone-option b{font-size:13px;font-weight:500;white-space:nowrap}
+.stone-option small{font:9px "DM Sans";color:#a0928d;margin-top:1px}
+.stone-option em{font:10px "Athiti";font-style:normal;color:#a16e78;white-space:nowrap}
+.stone-swatch{width:30px;height:30px;border-radius:50%;flex:0 0 30px;box-shadow:inset -4px -5px 8px #0002,inset 3px 3px 7px #fff9,0 2px 4px #0001}
+.stone-swatch.rose{background:radial-gradient(circle at 30% 25%,#fff4f4,#d8a5b1 60%,#a66f7d)}
+.stone-swatch.moon{background:radial-gradient(circle at 30% 25%,#fff,#d7ded7 60%,#9ba99d)}
+.stone-swatch.amethyst{background:radial-gradient(circle at 30% 25%,#eadbfa,#9a79bd 60%,#5d477d)}
+.stone-swatch.jade{background:radial-gradient(circle at 30% 25%,#e5f1df,#8eae91 60%,#547d63)}
+.stone-swatch.tiger{background:radial-gradient(circle at 30% 25%,#f6ce91,#b7773d 60%,#75452b)}
+.stone-swatch.lapis{background:radial-gradient(circle at 30% 25%,#8ca9df,#345b9b 60%,#1c315c)}
+.stone-swatch.obsidian{background:radial-gradient(circle at 30% 25%,#999,#29282d 60%,#090909)}
+.stone-swatch.citrine{background:radial-gradient(circle at 30% 25%,#ffedb2,#d7a13f 60%,#98651f)}
+.drag-instruction{display:flex;gap:8px;align-items:center;margin-top:13px;padding:9px 10px;background:#f7efeb;color:#94777a;font-size:11px;line-height:1.4}
+.drag-instruction span{font:16px "DM Sans";color:#9c6571}
+.choice-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.choice-row button{height:43px;border:1px solid #e1d5ce;background:#fff;color:#5d5050;font:500 14px "DM Sans";cursor:pointer}
+.choice-row button small{font-size:9px;color:#a08f8a}
+.choice-row button.active{background:#805960;border-color:#805960;color:#fff}
+.choice-row button.active small{color:#f4e6e3}
+.wrist-row{grid-template-columns:repeat(7,1fr) auto;gap:6px}
+.wrist-row button{height:38px;font-size:12px}
+.wrist-row span{align-self:center;font:10px "DM Sans";color:#9a8984}
+.atelier-preview{padding:22px 24px 18px;min-width:0}
+.preview-heading{display:flex;align-items:center;justify-content:space-between}
+.preview-heading .atelier-kicker{margin-bottom:3px}
+.preview-heading h2{font:500 20px "Athiti";margin:0;color:#3a3030}
+.live-label{display:flex;align-items:center;gap:7px;color:#9a8d87;font:9px "DM Sans";letter-spacing:.13em}
+.live-label i{width:6px;height:6px;border-radius:50%;background:#8caa8b}
+.bracelet-stage{position:relative;width:min(100%,590px);aspect-ratio:1;margin:15px auto 18px;display:grid;place-items:center;isolation:isolate;background:radial-gradient(circle,#fffdfa 0%,#fbf6f2 62%,#f5ece6 100%);overflow:hidden}
+.bracelet-stage:before,.bracelet-stage:after{content:"";position:absolute;width:79%;height:79%;border:1px solid #e3d8d0;border-radius:50%;z-index:-1}
+.bracelet-stage:after{width:84%;height:84%;border-color:#eee5df}
+.bracelet-thread{position:absolute;width:68%;height:68%;border:1px solid #d9c9c0;border-radius:50%;pointer-events:none}
+.bracelet-center{position:absolute;display:flex;flex-direction:column;align-items:center;pointer-events:none;color:#927b79;z-index:1}
+.bracelet-center span{font:500 clamp(11px,1.5vw,16px) "Cormorant Garamond";letter-spacing:.22em}
+.bracelet-center small{font:7px "DM Sans";letter-spacing:.2em;margin-top:4px;color:#b29e98}
+.bracelet-center em{font:10px "Athiti";font-style:normal;color:#b5a49e;margin-top:13px}
+.bracelet-beads{position:absolute;inset:0}
+.bracelet-bead{position:absolute;display:block;padding:0;border:1px solid #ffffffa8;border-radius:50%;cursor:pointer;box-shadow:inset -4px -5px 7px #0002,inset 3px 3px 8px #ffffffb8,0 3px 8px #5a45421a;transform:translate(-50%,-50%);transition:background-color .12s ease,border-color .12s ease,box-shadow .12s ease;touch-action:manipulation}
+.bracelet-bead:hover{border:2px solid #9b6571;box-shadow:0 0 0 4px #a56c7820,inset -4px -5px 7px #0002,inset 3px 3px 8px #ffffffb8}
+.bracelet-bead:focus-visible{outline:2px solid #9b6571;outline-offset:4px}
+.bracelet-bead.drop-target{outline:2px solid #9b6571;outline-offset:5px;box-shadow:0 0 0 6px #a56c7825,inset -4px -5px 7px #0002,inset 3px 3px 8px #ffffffb8}
+.preview-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border-bottom:1px solid #e9ded8;padding:0 0 16px}
+.preview-meta div{display:flex;flex-direction:column;gap:3px}
+.preview-meta span,.selected-summary>span{font-size:11px;color:#a0928c}
+.preview-meta b{font:500 14px "DM Sans";color:#554548}
+.selected-summary{display:flex;align-items:flex-start;gap:15px;padding:14px 0;min-height:51px}
+#selected-stones{display:flex;flex-wrap:wrap;gap:6px}
+#selected-stones span{padding:4px 9px;border-radius:20px;background:#f2e6e1;color:#79545c;font-size:10px}
+.preview-actions{display:flex;gap:9px;margin-top:5px}
+.preview-actions button{height:45px;padding:0 16px;font:500 13px "Athiti";cursor:pointer}
+.reset-design{width:32%;border:1px solid #cdbbb3;background:transparent;color:#795b5c}
+.save-design{flex:1;display:flex;justify-content:space-between;align-items:center;border:1px solid #805960;background:#805960;color:#fff}
+.save-design:hover{background:#69464e}
+.save-feedback{min-height:17px;color:#66846d;font-size:11px;margin:8px 0 0}
+.preview-note{font-size:10px;line-height:1.6;color:#a39791;margin:5px 0 0}
+.dragging-stone{opacity:.7}
+body.stone-is-dragging{cursor:grabbing;user-select:none}
+@media(max-width:950px){.atelier-layout{grid-template-columns:minmax(285px,.9fr) minmax(400px,1.1fr);gap:14px}.atelier-panel{padding:17px}.atelier-preview{padding:18px}.stone-option{gap:7px;padding:8px 6px}.stone-swatch{width:25px;height:25px;flex-basis:25px}}
+@media(max-width:760px){.atelier-header{height:68px;padding:0 17px;grid-template-columns:1fr auto}.atelier-header nav{display:none}.atelier-main{padding:30px 15px 55px}.atelier-layout{grid-template-columns:1fr}.atelier-preview{grid-row:1}.atelier-sidebar{grid-row:2}.bracelet-stage{width:min(100%,520px)}.atelier-heading{margin-bottom:18px}.heading-index{font-size:8px}}
+@media(max-width:430px){.atelier-preview{padding:14px}.atelier-panel{padding:15px 13px}.stone-list{gap:6px}.stone-option{min-height:55px}.stone-option b{font-size:12px}.stone-option small{font-size:8px}.preview-meta span{font-size:10px}.preview-meta b{font-size:12px}.wrist-row{gap:4px}.wrist-row button{font-size:11px}.atelier-heading h1 span{display:block;margin:4px 0 0}}

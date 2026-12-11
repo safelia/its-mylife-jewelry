@@ -1,105 +1,75 @@
 <!doctype html>
 <html lang="th">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4ebe5">
-  <title>Custom Gemstone Bracelet | It's mylife jewelry</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Athiti:wght@300;400;500;600;700&family=Bebas+Neue&family=Ma+Shan+Zheng&family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5eee9">
+<title>Custom Gemstone | It's mylife jewelry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Athiti:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body class="custom-page">
-  <div class="announcement" id="custom-announcement">✦ HANDMADE WITH LOVE <span>|</span> MADE TO BE YOURS</div>
-  <header class="site-header">
-    <a class="brand" href="index.html"><span>It's mylife</span><small>J E W E L R Y</small></a>
-    <nav class="nav custom-nav">
-      <a href="index.html" id="back-home">กลับหน้าร้าน</a>
-      <a class="active" href="custom.html" id="custom-nav-label">ออกแบบกำไล</a>
-    </nav>
-    <div class="header-actions">
-      <label class="language-picker" aria-label="เลือกภาษา"><span class="language-icon">文</span><span class="language-label" id="language-label">ภาษา</span>
-        <select id="language-select" aria-label="เลือกภาษา">
-          <option value="th">TH</option><option value="en">EN</option><option value="zh">中文</option>
-        </select>
-      </label>
-      <a class="custom-bag-link" href="index.html#shop" aria-label="กลับไปเลือกสินค้า">♡</a>
-    </div>
-  </header>
+<header class="atelier-header">
+  <a class="atelier-logo" href="index.html"><span>IT'S MYLIFE</span><small>HANDMADE JEWELRY</small></a>
+  <nav><a href="index.html" id="back-home">หน้าร้าน</a><a class="current" href="custom.html" id="nav-custom">ออกแบบกำไล</a></nav>
+  <label class="lang-switch"><span>LANGUAGE</span><select id="language-select"><option value="th">TH</option><option value="en">EN</option><option value="zh">中文</option></select></label>
+</header>
+<main class="atelier-main">
+  <section class="atelier-heading">
+    <div><p class="atelier-kicker">THE GEMSTONE ATELIER · 01</p><h1 id="page-title">ออกแบบกำไล<span>ในแบบคุณ</span></h1><p id="page-desc">เลือกหิน กำหนดขนาด และจัดเรียงเม็ดหินได้อย่างอิสระ</p></div>
+    <div class="heading-index">CUSTOM<br><b>01 / 01</b></div>
+  </section>
 
-  <main class="custom-main">
-    <section class="custom-intro">
-      <div>
-        <p class="eyebrow" id="custom-kicker">THE GEMSTONE ATELIER</p>
-        <h1 id="custom-title">สร้างกำไลที่เป็น<span>คุณ</span></h1>
-        <p id="custom-subtitle">เลือกหินที่ชอบ กำหนดขนาด แล้วชมแบบกำไลของคุณได้ทันที</p>
+  <div class="atelier-layout">
+    <aside class="atelier-sidebar">
+      <section class="atelier-panel stone-panel">
+        <div class="panel-title"><span>01</span><div><h2 id="stones-title">เลือกหินของคุณ</h2><p id="stones-desc">เลือกหินเพื่อใช้จัดวางบนกำไล</p></div></div>
+        <div class="stone-list" id="gemstone-choices">
+          <button class="stone-option active" type="button" data-stone="rose"><i class="stone-swatch rose"></i><span><b data-th="โรสควอตซ์" data-en="Rose Quartz" data-zh="粉晶">โรสควอตซ์</b><small>Rose Quartz</small></span><em>เลือกอยู่</em></button>
+          <button class="stone-option" type="button" data-stone="moon"><i class="stone-swatch moon"></i><span><b data-th="มูนสโตน" data-en="Moonstone" data-zh="月光石">มูนสโตน</b><small>Moonstone</small></span><em>+</em></button>
+          <button class="stone-option" type="button" data-stone="amethyst"><i class="stone-swatch amethyst"></i><span><b data-th="อเมทิสต์" data-en="Amethyst" data-zh="紫水晶">อเมทิสต์</b><small>Amethyst</small></span><em>+</em></button>
+          <button class="stone-option" type="button" data-stone="jade"><i class="stone-swatch jade"></i><span><b data-th="หยก" data-en="Jade" data-zh="翡翠">หยก</b><small>Jade</small></span><em>+</em></button>
+          <button class="stone-option" type="button" data-stone="tiger"><i class="stone-swatch tiger"></i><span><b data-th="ไทเกอร์อาย" data-en="Tiger's Eye" data-zh="虎眼石">ไทเกอร์อาย</b><small>Tiger's Eye</small></span><em>+</em></button>
+          <button class="stone-option" type="button" data-stone="lapis"><i class="stone-swatch lapis"></i><span><b data-th="ลาพิสลาซูลี" data-en="Lapis Lazuli" data-zh="青金石">ลาพิสลาซูลี</b><small>Lapis Lazuli</small></span><em>+</em></button>
+          <button class="stone-option" type="button" data-stone="obsidian"><i class="stone-swatch obsidian"></i><span><b data-th="ออบซิเดียน" data-en="Obsidian" data-zh="黑曜石">ออบซิเดียน</b><small>Obsidian</small></span><em>+</em></button>
+          <button class="stone-option" type="button" data-stone="citrine"><i class="stone-swatch citrine"></i><span><b data-th="ซิทริน" data-en="Citrine" data-zh="黄水晶">ซิทริน</b><small>Citrine</small></span><em>+</em></button>
+        </div>
+        <div class="drag-instruction" id="drag-instruction"><span>↗</span> เลือกหินแล้วลากไปวางบนเม็ดกำไล หรือเลือกหินแล้วแตะเม็ดที่ต้องการ</div>
+      </section>
+
+      <section class="atelier-panel">
+        <div class="panel-title"><span>02</span><div><h2 id="bead-title">ขนาดเม็ดหิน</h2><p id="bead-desc">เลือกขนาดที่ต้องการ</p></div></div>
+        <div class="choice-row" id="bead-size-buttons">
+          <button data-size="6">6 <small>mm</small></button><button class="active" data-size="8">8 <small>mm</small></button><button data-size="10">10 <small>mm</small></button><button data-size="12">12 <small>mm</small></button>
+        </div>
+      </section>
+
+      <section class="atelier-panel">
+        <div class="panel-title"><span>03</span><div><h2 id="wrist-title">ขนาดรอบข้อมือ</h2><p id="wrist-desc">เลือกขนาดที่สวมใส่สบาย</p></div></div>
+        <div class="choice-row wrist-row" id="wrist-size-buttons">
+          <button data-wrist="14">14</button><button data-wrist="15">15</button><button class="active" data-wrist="16">16</button><button data-wrist="17">17</button><button data-wrist="18">18</button><button data-wrist="19">19</button><button data-wrist="20">20</button><span>cm</span>
+        </div>
+      </section>
+    </aside>
+
+    <section class="atelier-preview">
+      <div class="preview-heading"><div><p class="atelier-kicker" id="preview-kicker">YOUR DESIGN, YOUR STORY</p><h2 id="preview-title">แบบกำไลของคุณ</h2></div><span class="live-label"><i></i> LIVE PREVIEW</span></div>
+      <div class="bracelet-stage" id="bracelet-stage">
+        <div class="bracelet-thread"></div>
+        <div class="bracelet-center"><span>IT'S MYLIFE</span><small>HANDMADE JEWELRY</small><em id="center-hint">เลือกหินเพื่อเริ่มออกแบบ</em></div>
+        <div class="bracelet-beads" id="bracelet-render" aria-label="Bracelet preview"></div>
       </div>
-      <div class="custom-intro-mark">✧ <span>01 — 03</span></div>
+      <div class="preview-meta">
+        <div><span id="meta-count-label">จำนวนเม็ดโดยประมาณ</span><b id="preview-count">20 เม็ด</b></div>
+        <div><span id="meta-size-label">ขนาดหิน</span><b id="preview-size">8 mm</b></div>
+        <div><span id="meta-wrist-label">รอบข้อมือ</span><b id="preview-wrist">16 cm</b></div>
+      </div>
+      <div class="selected-summary"><span id="selected-label">หินที่ใช้ในแบบนี้</span><div id="selected-stones"></div></div>
+      <div class="preview-actions"><button class="reset-design" id="reset-design" type="button">เริ่มใหม่</button><button class="save-design" id="save-design" type="button">บันทึกแบบของฉัน <span>→</span></button></div>
+      <p class="save-feedback" id="save-feedback" aria-live="polite"></p>
+      <p class="preview-note" id="preview-note">คลิกเม็ดหินบนกำไลเพื่อเปลี่ยนเป็นหินที่เลือกอยู่ สามารถจัดเรียงแต่ละเม็ดได้อย่างอิสระ</p>
     </section>
-
-    <div class="custom-workspace">
-      <section class="custom-controls">
-        <div class="custom-block">
-          <div class="custom-block-heading"><span>01</span><div><h2 id="stone-heading">เลือกอัญมณี</h2><p id="stone-caption">เลือกได้หลายชนิด เพื่อสร้างคู่สีในแบบคุณ</p></div></div>
-          <div class="gemstone-choices" id="gemstone-choices">
-            <button class="gem-choice selected" type="button" data-stone="rose" aria-pressed="true"><i class="gem-dot rose"></i><span><b data-name-th="โรสควอตซ์" data-name-en="Rose Quartz" data-name-zh="粉晶">โรสควอตซ์</b><small>Rose Quartz</small></span><em>＋</em></button>
-            <button class="gem-choice" type="button" data-stone="moon" aria-pressed="false"><i class="gem-dot moon"></i><span><b data-name-th="มูนสโตน" data-name-en="Moonstone" data-name-zh="月光石">มูนสโตน</b><small>Moonstone</small></span><em>＋</em></button>
-            <button class="gem-choice" type="button" data-stone="amethyst" aria-pressed="false"><i class="gem-dot amethyst"></i><span><b data-name-th="อเมทิสต์" data-name-en="Amethyst" data-name-zh="紫水晶">อเมทิสต์</b><small>Amethyst</small></span><em>＋</em></button>
-            <button class="gem-choice" type="button" data-stone="jade" aria-pressed="false"><i class="gem-dot jade"></i><span><b data-name-th="หยก" data-name-en="Jade" data-name-zh="翡翠">หยก</b><small>Jade</small></span><em>＋</em></button>
-            <button class="gem-choice" type="button" data-stone="tiger" aria-pressed="false"><i class="gem-dot tiger"></i><span><b data-name-th="ไทเกอร์อาย" data-name-en="Tiger's Eye" data-name-zh="虎眼石">ไทเกอร์อาย</b><small>Tiger's Eye</small></span><em>＋</em></button>
-            <button class="gem-choice" type="button" data-stone="lapis" aria-pressed="false"><i class="gem-dot lapis"></i><span><b data-name-th="ลาพิสลาซูลี" data-name-en="Lapis Lazuli" data-name-zh="青金石">ลาพิสลาซูลี</b><small>Lapis Lazuli</small></span><em>＋</em></button>
-            <button class="gem-choice" type="button" data-stone="obsidian" aria-pressed="false"><i class="gem-dot obsidian"></i><span><b data-name-th="ออบซิเดียน" data-name-en="Obsidian" data-name-zh="黑曜石">ออบซิเดียน</b><small>Obsidian</small></span><em>＋</em></button>
-            <button class="gem-choice" type="button" data-stone="citrine" aria-pressed="false"><i class="gem-dot citrine"></i><span><b data-name-th="ซิทริน" data-name-en="Citrine" data-name-zh="黄水晶">ซิทริน</b><small>Citrine</small></span><em>＋</em></button>
-          </div>
-          <p class="selection-note" id="selection-note">แตะชื่อหินเพื่อเพิ่มหรือนำออกจากแบบกำไล</p>
-        </div>
-
-        <div class="custom-block size-block">
-          <div class="custom-block-heading"><span>02</span><div><h2 id="size-heading">เลือกขนาดเม็ดหิน</h2><p id="size-caption">ขนาดเม็ดหินมีผลต่อสัดส่วนและจำนวนเม็ด</p></div></div>
-          <div class="size-buttons" id="bead-size-buttons" role="group" aria-label="Gemstone bead size">
-            <button type="button" data-size="6">6 <small>mm</small></button>
-            <button type="button" data-size="8" class="active">8 <small>mm</small></button>
-            <button type="button" data-size="10">10 <small>mm</small></button>
-            <button type="button" data-size="12">12 <small>mm</small></button>
-          </div>
-        </div>
-
-        <div class="custom-block size-block">
-          <div class="custom-block-heading"><span>03</span><div><h2 id="wrist-heading">เลือกขนาดข้อมือ</h2><p id="wrist-caption">เลือกขนาดที่ใส่สบาย</p></div></div>
-          <div class="wrist-buttons" id="wrist-size-buttons" role="group" aria-label="Wrist circumference">
-            <button type="button" data-wrist="14">14</button><button type="button" data-wrist="15">15</button>
-            <button type="button" data-wrist="16" class="active">16</button><button type="button" data-wrist="17">17</button>
-            <button type="button" data-wrist="18">18</button><button type="button" data-wrist="19">19</button>
-            <button type="button" data-wrist="20">20</button><small>cm</small>
-          </div>
-        </div>
-      </section>
-
-      <section class="custom-preview-column">
-        <div class="preview-topline"><span id="preview-overline">YOUR DESIGN, YOUR STORY</span><span id="preview-live">LIVE PREVIEW</span></div>
-        <div class="custom-drag-hint" id="custom-drag-hint"><span class="drag-hint-icon">↗</span><span id="drag-hint-text">ลากหินจากด้านซ้ายมาวางบนเม็ดกำไลทีละเม็ด</span></div>
-        <div class="custom-preview-stage">
-          <div class="preview-orbit orbit-one"></div><div class="preview-orbit orbit-two"></div>
-          <div class="bracelet-render" id="bracelet-render" aria-label="Bracelet preview"></div>
-          <div class="preview-brand">IT'S MYLIFE <small>HANDMADE JEWELRY</small></div>
-        </div>
-        <div class="preview-bottom">
-          <div><span id="preview-count-label">จำนวนเม็ดโดยประมาณ</span><strong id="preview-count">20 beads</strong></div>
-          <div><span id="preview-diameter-label">ขนาดเม็ดหิน</span><strong id="preview-diameter">8 mm</strong></div>
-          <div><span id="preview-wrist-label">รอบข้อมือ</span><strong id="preview-wrist">16 cm</strong></div>
-        </div>
-        <div class="custom-drag-status" id="custom-drag-status" aria-live="polite"></div>
-        <div class="chosen-stones-line"><span id="chosen-label">หินที่เลือก</span><div id="chosen-stones"><span>Rose Quartz</span></div></div>
-        <div class="custom-actions">
-          <button class="custom-reset-btn" type="button" id="reset-design">↺ <span id="reset-label">เริ่มใหม่</span></button>
-          <button class="custom-save-btn" type="button" id="save-design"><span id="save-label">บันทึกแบบของฉัน</span> <b>→</b></button>
-        </div>
-        <p class="custom-save-feedback" id="save-feedback" aria-live="polite"></p>
-        <p class="custom-footnote" id="custom-footnote">ภาพตัวอย่างเพื่อประกอบการออกแบบ จำนวนเม็ดจริงอาจเปลี่ยนแปลงตามขนาดหินและวิธีร้อย</p>
-      </section>
-    </div>
-  </main>
-  <script src="custom-page.js"></script>
-</body>
-</html>
+  </div>
+</main>
+<script src="custom-page.js"></script>
+</body></html>
