@@ -109,7 +109,8 @@ function setLanguage(language) {
 }
 
 function productName(id) {
-  return productNames[id]?.[currentLanguage] || productNames[id]?.th || id;
+  const savedName = cart.find(item => item.id === id && item.name)?.name;
+  return savedName || productNames[id]?.[currentLanguage] || productNames[id]?.th || id;
 }
 function productIdFromName(name) {
   if (name.includes("Rose Quartz")) return "rose";
@@ -174,7 +175,11 @@ document.getElementById("checkout-form").addEventListener("submit",event=>{
   document.getElementById("back-shopping").addEventListener("click",()=>{closeCheckout();document.getElementById("cart-drawer").classList.add("open");document.getElementById("scrim").classList.add("show");});
 });
 setLanguage(currentLanguage);
-
+if (new URLSearchParams(location.search).get("openCart") === "1") {
+  renderCart();
+  document.getElementById("cart-drawer").classList.add("open");
+  document.getElementById("scrim").classList.add("show");
+}
 
 /* Custom stone bracelet builder */
 Object.assign(translations.th,{
