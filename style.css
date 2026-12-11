@@ -2638,3 +2638,234 @@ html.page-transition-enabled body.page-leaving {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* V11 readability correction: use a clean, legible Latin font everywhere */
+:root { --latin: "DM Sans", Arial, sans-serif; }
+html[data-lang="en"] body,
+html[data-lang="en"] button,
+html[data-lang="en"] input,
+html[data-lang="en"] select,
+html[data-lang="en"] textarea,
+html[lang="en"] body,
+html[lang="en"] button,
+html[lang="en"] input,
+html[lang="en"] select,
+html[lang="en"] textarea {
+  font-family: "DM Sans", Arial, sans-serif !important;
+}
+html[data-lang="en"] h1,
+html[data-lang="en"] h2,
+html[data-lang="en"] h3,
+html[lang="en"] h1,
+html[lang="en"] h2,
+html[lang="en"] h3 {
+  font-family: "DM Sans", Arial, sans-serif !important;
+  font-weight: 500;
+  letter-spacing: -.025em;
+}
+html body, html button, html input, html select, html textarea {
+  font-synthesis: none;
+}
+
+/* Benefits strip: legible English labels and balanced three-column layout */
+.benefits {
+  width: min(1120px, calc(100% - 40px)) !important;
+  min-height: 88px;
+  margin: 20px auto 12px !important;
+  padding: 13px 18px !important;
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  gap: 0 !important;
+  background: #fffdfa !important;
+  border: 1px solid #e7d8c5 !important;
+  border-radius: 18px !important;
+  box-shadow: 0 5px 18px rgba(65,39,34,.04) !important;
+}
+.benefits > div {
+  min-width: 0;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 11px !important;
+  padding: 8px 15px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent;
+}
+.benefits > div + div {
+  border-left: 1px solid #e9e1d8 !important;
+}
+.benefits > div > span {
+  flex: 0 0 36px;
+  width: 36px !important;
+  height: 36px !important;
+  display: inline-grid !important;
+  place-items: center;
+  border: 1px solid #e2cfb1 !important;
+  border-radius: 50% !important;
+  background: #fffaf4 !important;
+  color: #a9824d !important;
+  font: 400 19px/1 "DM Sans", Arial, sans-serif !important;
+}
+.benefits p {
+  min-width: 0;
+  margin: 0 !important;
+  color: #50323a !important;
+  font: 600 11px/1.45 "DM Sans", Arial, sans-serif !important;
+  letter-spacing: .075em !important;
+  white-space: nowrap;
+}
+.benefits small {
+  display: inline-block;
+  margin-top: 4px !important;
+  color: #746763 !important;
+  font: 400 13px/1.45 "Athiti", sans-serif !important;
+  letter-spacing: 0 !important;
+  white-space: normal;
+}
+
+/* Language control: make both the label and selected language readable */
+.unified-header .language-picker {
+  min-width: 112px !important;
+  min-height: 42px !important;
+  padding: 6px 12px !important;
+  gap: 9px !important;
+  border: 1px solid #dfd2c2 !important;
+  background: #fffdfa !important;
+}
+.unified-header .language-picker .language-label {
+  color: #78665f !important;
+  font: 600 9px/1 "DM Sans", Arial, sans-serif !important;
+  letter-spacing: .10em !important;
+}
+.unified-header .language-picker select {
+  min-width: 35px !important;
+  color: #3f3030 !important;
+  font: 700 13px/1 "DM Sans", Arial, sans-serif !important;
+  letter-spacing: .02em !important;
+}
+
+/* Wishlist and cart counters: clear, consistent, high-contrast number badges */
+.unified-header .favorite-indicator,
+.unified-header .cart-icon-button {
+  overflow: visible !important;
+}
+.unified-header .favorite-indicator {
+  font-family: "DM Sans", Arial, sans-serif !important;
+  font-size: 0 !important;
+}
+.unified-header .favorite-indicator::before {
+  content: "♡";
+  display: block;
+  color: currentColor;
+  font: 400 23px/1 "DM Sans", Arial, sans-serif;
+}
+.unified-header .favorite-indicator b,
+.unified-header .cart-icon-button b {
+  position: absolute !important;
+  top: -3px !important;
+  right: -3px !important;
+  min-width: 19px !important;
+  width: auto !important;
+  height: 19px !important;
+  padding: 0 5px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 2px solid #fffdfa !important;
+  border-radius: 999px !important;
+  background: #b83f5c !important;
+  color: #fff !important;
+  font: 700 11px/1 "DM Sans", Arial, sans-serif !important;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0 !important;
+  text-shadow: none !important;
+  box-shadow: 0 1px 3px rgba(40,20,25,.12);
+}
+.unified-header .cart-icon-button svg {
+  width: 23px !important;
+  height: 23px !important;
+  stroke-width: 1.7 !important;
+}
+.unified-header .header-icon-link svg {
+  width: 21px !important;
+  height: 21px !important;
+}
+.unified-header .header-icon-link,
+.unified-header .favorite-indicator,
+.unified-header .cart-icon-button {
+  width: 42px !important;
+  min-width: 42px !important;
+  height: 42px !important;
+  color: #3e3030 !important;
+}
+.unified-header .favorite-indicator:hover,
+.unified-header .cart-icon-button:hover {
+  background: #f8eef0 !important;
+  color: #a93451 !important;
+}
+
+@media (max-width: 600px) {
+  .benefits {
+    width: calc(100% - 22px) !important;
+    min-height: 76px;
+    margin: 13px auto 8px !important;
+    padding: 8px 3px !important;
+    border-radius: 14px !important;
+  }
+  .benefits > div {
+    gap: 5px !important;
+    padding: 6px 3px !important;
+  }
+  .benefits > div > span {
+    flex-basis: 27px;
+    width: 27px !important;
+    height: 27px !important;
+    font-size: 14px !important;
+  }
+  .benefits p {
+    font-size: 8px !important;
+    line-height: 1.35 !important;
+    letter-spacing: .015em !important;
+    white-space: normal !important;
+  }
+  .benefits small {
+    margin-top: 2px !important;
+    font-size: 9.5px !important;
+    line-height: 1.3 !important;
+  }
+  .unified-header .language-picker {
+    min-width: 76px !important;
+    min-height: 36px !important;
+    padding: 4px 7px !important;
+    gap: 4px !important;
+  }
+  .unified-header .language-picker .language-label {
+    display: none !important;
+  }
+  .unified-header .language-picker select {
+    min-width: 34px !important;
+    font-size: 12px !important;
+  }
+  .unified-header .header-icon-link,
+  .unified-header .favorite-indicator,
+  .unified-header .cart-icon-button {
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 36px !important;
+  }
+  .unified-header .favorite-indicator::before { font-size: 21px !important; }
+  .unified-header .header-icon-link svg { width: 18px !important; height: 18px !important; }
+  .unified-header .cart-icon-button svg { width: 20px !important; height: 20px !important; }
+  .unified-header .favorite-indicator b,
+  .unified-header .cart-icon-button b {
+    min-width: 17px !important;
+    height: 17px !important;
+    font-size: 10px !important;
+    top: -2px !important;
+    right: -2px !important;
+    padding: 0 4px !important;
+  }
+}

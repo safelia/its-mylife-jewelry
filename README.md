@@ -91,3 +91,10 @@ The homepage now uses a locally stored jewelry still-life photograph in `assets/
 - Added gentle hover, press, focus, and page-entry/page-exit transitions.
 - Honors the device's reduced-motion accessibility preference.
 - Added `transition.js`; keep it in the project root when uploading.
+
+
+## V11 — Readable typography and counters
+- Replaced the overly condensed English display font (Bebas Neue) with DM Sans across English text and headings.
+- Increased the readability of the LANGUAGE label and selected language.
+- Restyled wishlist and cart number badges with larger, bold, high-contrast numerals and consistent circular sizing.
+- Rebalanced the three-item benefits strip with readable English labels and Thai descriptions on desktop and mobile.
