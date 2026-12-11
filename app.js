@@ -5,7 +5,7 @@ const translations = {
     navHome:"หน้าแรก",navShop:"สินค้า",navCollections:"คอลเลกชัน",navStory:"เรื่องราวของเรา",navContact:"ติดต่อเรา",
     heroText:"เครื่องประดับที่บอกเล่าเรื่องราว<br>และความเป็นตัวคุณ",shopNow:"เลือกชมสินค้า",
     categoryTitle:"เลือกชิ้นที่ใช่",categoryEm:"ในแบบคุณ",categorySubtitle:"เติมประกายเล็ก ๆ ให้ทุกวันพิเศษขึ้น",
-    catNecklace:"สร้อยคอ",catRings:"แหวน",catBracelets:"กำไล",catEarrings:"ต่างหู",
+    catNecklace:"สร้อยคอ",catRings:"แหวน",catBracelets:"กำไลข้อมือ",catBangles:"กำไลแขน",catEarrings:"ต่างหู",
     bestSellerTitle:"สินค้าขายดี",searchPlaceholder:"ค้นหาสินค้า...",
     productRose:"กำไล Rose Quartz",productRuby:"สร้อยคอ Ruby Glow",productTourmaline:"แหวน Pink Tourmaline",productFloral:"ต่างหู Floral",
     addCart:"เพิ่มลงตะกร้า",demoNote:"* รูปและรายการสินค้าเป็นตัวอย่าง สามารถเปลี่ยนเป็นภาพและสินค้าจริงภายหลังได้",
@@ -20,7 +20,7 @@ const translations = {
     navHome:"Home",navShop:"Shop",navCollections:"Collections",navStory:"Our story",navContact:"Contact",
     heroText:"Jewelry that tells your story<br>and celebrates who you are.",shopNow:"SHOP NOW",
     categoryTitle:"Find your favorite",categoryEm:"your way",categorySubtitle:"A little sparkle to make every day special.",
-    catNecklace:"Necklaces",catRings:"Rings",catBracelets:"Bracelets",catEarrings:"Earrings",
+    catNecklace:"Necklaces",catRings:"Rings",catBracelets:"Bracelets",catBangles:"Bangles",catEarrings:"Earrings",
     bestSellerTitle:"Best sellers",searchPlaceholder:"Search jewelry...",
     productRose:"Rose Quartz Bracelet",productRuby:"Ruby Glow Necklace",productTourmaline:"Pink Tourmaline Ring",productFloral:"Floral Earrings",
     addCart:"ADD TO BAG",demoNote:"* Product images and listings are samples and can be replaced with your actual products.",
@@ -35,7 +35,7 @@ const translations = {
     navHome:"首页",navShop:"商品",navCollections:"系列",navStory:"品牌故事",navContact:"联系我们",
     heroText:"让珠宝诉说你的故事<br>展现独一无二的你。",shopNow:"立即选购",
     categoryTitle:"找到你的心仪之选",categoryEm:"专属风格",categorySubtitle:"一点闪耀，让每一天都更加特别。",
-    catNecklace:"项链",catRings:"戒指",catBracelets:"手链",catEarrings:"耳饰",
+    catNecklace:"项链",catRings:"戒指",catBracelets:"手链",catBangles:"手镯",catEarrings:"耳饰",
     bestSellerTitle:"热销商品",searchPlaceholder:"搜索商品...",
     productRose:"粉晶手链",productRuby:"红宝石光芒项链",productTourmaline:"粉碧玺戒指",productFloral:"花朵耳饰",
     addCart:"加入购物袋",demoNote:"* 商品图片与商品信息仅为示例，之后可替换为真实商品内容。",
@@ -88,6 +88,7 @@ function setLanguage(language) {
   currentLanguage = translations[language] ? language : "th";
   localStorage.setItem("mylife-language", currentLanguage);
   document.documentElement.lang = currentLanguage === "zh" ? "zh-CN" : currentLanguage;
+  document.documentElement.dataset.lang = currentLanguage;
   const picker = document.getElementById("language-select");
   if (picker) picker.value = currentLanguage;
   const t = translations[currentLanguage];

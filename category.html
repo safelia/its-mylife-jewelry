@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="th" data-lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คอลเลกชัน | It's mylife Jewelry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Athiti:wght@300;400;500;600;700&family=Bebas+Neue&family=Ma+Shan+Zheng&family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=category-pages-athiti-20261211">
+<style>
+.category-page-main{max-width:1500px;margin:auto;padding:54px clamp(20px,5vw,76px) 100px;min-height:68vh}
+.category-page-kicker{font:500 10px "DM Sans",sans-serif;letter-spacing:.24em;color:var(--rose-deep);text-transform:uppercase}
+.category-page-title{font:500 clamp(34px,4vw,48px)/1.12 var(--thai);margin:8px 0 6px;color:var(--ink)}
+.category-page-sub{color:var(--muted);font:400 16px var(--thai);margin:0 0 28px}
+.category-tabs{display:flex;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:0 0 18px;margin:0 0 32px}
+.category-tabs a{border:1px solid var(--line);border-radius:999px;padding:9px 20px;text-decoration:none;font:500 15px var(--thai);color:var(--ink);background:#fff;transition:.2s}
+.category-tabs a:hover,.category-tabs a.active{background:linear-gradient(100deg,var(--rose-deep),var(--rose),var(--rose-soft));border-color:transparent;color:white}
+.category-page-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}
+.category-page-grid .product-card{border:1px solid #eee3de;box-shadow:0 8px 24px #633a3a0a}
+.category-page-grid .product-image{height:clamp(180px,19vw,280px);background:var(--nude)}
+.category-page-grid .product-image img{width:100%;height:100%;object-fit:cover;display:block}
+.category-empty{grid-column:1/-1;text-align:center;padding:80px 20px;background:#fff;border:1px solid var(--line);color:var(--muted)}
+.category-empty strong{display:block;font:500 25px var(--thai);color:var(--ink);margin-bottom:8px}
+.category-empty p{margin:0;font:400 15px var(--thai)}
+@media(max-width:1100px){.category-page-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){.category-page-main{padding-top:35px}.category-page-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.category-tabs{gap:7px}.category-tabs a{padding:8px 13px;font-size:14px}}
+</style>
+</head>
+<body>
+<div class="announcement">✦ ส่งฟรีเมื่อช้อปครบ 1,500 บาท <span> | </span> Handmade with love</div>
+<header class="site-header">
+  <a class="brand" href="index.html"><span>It's mylife</span><small>JEWELRY</small></a>
+  <nav class="nav"><a href="index.html">หน้าแรก</a><a class="active" href="category.html?category=necklaces">สินค้า</a><a href="index.html#collections">คอลเลกชัน</a><a href="custom.html">ออกแบบกำไล</a></nav>
+  <div class="header-actions"><label class="language-picker"><span class="language-label">LANGUAGE</span><select id="category-language"><option value="th">TH</option><option value="en">EN</option><option value="zh">中文</option></select></label><a href="index.html#cart" aria-label="ตะกร้าสินค้า">♡ <b id="category-cart-count">0</b></a></div>
+</header>
+<main class="category-page-main">
+  <p class="category-page-kicker">IT'S MYLIFE JEWELRY · COLLECTION</p>
+  <h1 class="category-page-title" id="category-title">สร้อยคอ</h1>
+  <p class="category-page-sub" id="category-subtitle">เลือกชิ้นที่ใช่ในแบบของคุณ</p>
+  <nav class="category-tabs" id="category-tabs" aria-label="เลือกหมวดหมู่"></nav>
+  <div class="category-page-grid" id="category-products"></div>
+</main>
+<script>
+const catalog={
+ necklaces:[{id:'ruby',name:{th:'สร้อยคอ Ruby Glow',en:'Ruby Glow Necklace',zh:'红宝石光芒项链'},price:1590,image:'assets/products/ruby-glow-necklace.webp',alt:'สร้อยคอ Ruby Glow'}],
+ rings:[{id:'tourmaline',name:{th:'แหวน Pink Tourmaline',en:'Pink Tourmaline Ring',zh:'粉碧玺戒指'},price:1390,image:'assets/products/pink-tourmaline-ring.webp',alt:'แหวน Pink Tourmaline'}],
+ bracelets:[{id:'rose',name:{th:'กำไล Rose Quartz',en:'Rose Quartz Bracelet',zh:'粉晶手链'},price:1290,image:'assets/products/rose-quartz-bracelet.webp',alt:'กำไล Rose Quartz'}],
+ bangles:[],
+ earrings:[{id:'floral',name:{th:'ต่างหู Floral',en:'Floral Earrings',zh:'花朵耳饰'},price:1190,image:'assets/products/floral-earrings.webp',alt:'ต่างหู Floral'}]
+};
+const labels={th:{necklaces:'สร้อยคอ',rings:'แหวน',bracelets:'กำไลข้อมือ',bangles:'กำไลแขน',earrings:'ต่างหู',subtitle:'เลือกชิ้นที่ใช่ในแบบของคุณ',empty:'กำลังเตรียมสินค้าในคอลเลกชันนี้',emptySub:'เราจะเพิ่มสินค้าในหมวดนี้เมื่อมีรายการพร้อมจำหน่าย',add:'เพิ่มลงตะกร้า',added:'เพิ่มลงตะกร้าแล้ว'},en:{necklaces:'Necklaces',rings:'Rings',bracelets:'Bracelets',bangles:'Bangles',earrings:'Earrings',subtitle:'Find the piece that feels like you.',empty:'Coming soon',emptySub:'New pieces for this collection will be added here.',add:'ADD TO BAG',added:'Added to bag'},zh:{necklaces:'项链',rings:'戒指',bracelets:'手链',bangles:'手镯',earrings:'耳饰',subtitle:'找到最适合你的那一件。',empty:'即将推出',emptySub:'此系列新品准备就绪后将在这里上架。',add:'加入购物袋',added:'已加入购物袋'}};
+const order=['necklaces','rings','bracelets','bangles','earrings'];
+const params=new URLSearchParams(location.search);let current=params.get('category');if(!order.includes(current))current='necklaces';
+let lang=localStorage.getItem('mylife-language')||'th';if(!['th','en','zh'].includes(lang))lang='th';
+function render(){const t=labels[lang];document.documentElement.lang=lang==='zh'?'zh-CN':lang;document.documentElement.dataset.lang=lang;
+ document.getElementById('category-language').value=lang;document.getElementById('category-title').textContent=t[current];document.getElementById('category-subtitle').textContent=t.subtitle;
+ document.getElementById('category-tabs').innerHTML=order.map(k=>`<a href="category.html?category=${k}" class="${k===current?'active':''}">${t[k]}</a>`).join('');
+ const items=catalog[current];const target=document.getElementById('category-products');
+ target.innerHTML=items.length?items.map(p=>`<article class="product-card"><div class="product-image"><img src="${p.image}" alt="${p.alt}" loading="lazy"></div><div class="product-info"><h3>${p.name[lang]}</h3><strong>฿${p.price.toLocaleString('en-US')}</strong><button class="add-button" type="button" data-id="${p.id}" data-price="${p.price}">${t.add}</button></div></article>`).join(''):`<div class="category-empty"><strong>${t.empty}</strong><p>${t.emptySub}</p></div>`;
+ const cart=JSON.parse(localStorage.getItem('its-mylife-cart-v2')||'[]');document.getElementById('category-cart-count').textContent=cart.reduce((n,x)=>n+(Number(x.qty)||0),0);
+}
+document.getElementById('category-language').addEventListener('change',e=>{lang=e.target.value;localStorage.setItem('mylife-language',lang);render()});
+document.getElementById('category-products').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;const cart=JSON.parse(localStorage.getItem('its-mylife-cart-v2')||'[]');const found=cart.find(x=>x.id===b.dataset.id);if(found)found.qty=Math.min(99,found.qty+1);else cart.push({id:b.dataset.id,price:Number(b.dataset.price),qty:1});localStorage.setItem('its-mylife-cart-v2',JSON.stringify(cart));document.getElementById('category-cart-count').textContent=cart.reduce((n,x)=>n+(Number(x.qty)||0),0);b.textContent=labels[lang].added;});
+render();
+</script>
+</body></html>

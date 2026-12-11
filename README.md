@@ -22,3 +22,12 @@ This is still a **static front-end website**. Checkout currently prepares a copy
 
 ## Deploy on Render
 Connect the GitHub repository as a Static Site. Build command: blank. Publish directory: `.`. `render.yaml` is included.
+
+
+## Category pages update
+- Homepage category tiles now use the jewelry photos supplied by the owner.
+- Each category opens `category.html?category=...` as a separate page.
+- Category tabs allow switching between necklaces, rings, bracelets, bangles, and earrings.
+- Desktop product grid uses five columns; responsive layouts reduce columns on smaller screens.
+- Existing product names and prices are retained; empty categories are clearly marked as coming soon rather than inventing stock.
+- Font families: Athiti (Thai), Bebas Neue (English), Ma Shan Zheng (Chinese).
