@@ -538,3 +538,52 @@ body.stone-is-dragging{cursor:grabbing;user-select:none}
   background:rgba(165,108,120,.12)!important;
   box-shadow:0 0 0 6px rgba(165,108,120,.14)!important;
 }
+
+
+/* Homepage language control — clean editorial style matching reference 2 */
+.site-header .language-picker{
+  display:inline-flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:20px;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:#9a918d;
+  white-space:nowrap;
+  cursor:default;
+}
+.site-header .language-picker .language-label{
+  display:inline-block;
+  color:#9a918d;
+  font:400 9px/1 "DM Sans",sans-serif;
+  letter-spacing:.22em;
+}
+.site-header .language-picker select{
+  appearance:auto;
+  -webkit-appearance:menulist;
+  box-sizing:border-box;
+  width:66px;
+  min-width:66px;
+  height:40px;
+  padding:0 9px;
+  border:1px solid #ded8d3;
+  border-radius:0;
+  background:#fffdfa;
+  color:#655b58;
+  font:400 11px "DM Sans",sans-serif;
+  letter-spacing:.04em;
+  outline:none;
+  cursor:pointer;
+}
+.site-header .language-picker select:focus-visible{
+  border-color:#a88c89;
+  outline:1px solid #a88c8930;
+  outline-offset:2px;
+}
+@media(max-width:760px){
+  .site-header .language-picker{gap:9px}
+  .site-header .language-picker .language-label{font-size:8px;letter-spacing:.14em}
+  .site-header .language-picker select{width:58px;min-width:58px;height:36px}
+}
