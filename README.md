@@ -31,3 +31,9 @@ Connect the GitHub repository as a Static Site. Build command: blank. Publish di
 - Desktop product grid uses five columns; responsive layouts reduce columns on smaller screens.
 - Existing product names and prices are retained; empty categories are clearly marked as coming soon rather than inventing stock.
 - Font families: Athiti (Thai), Bebas Neue (English), Ma Shan Zheng (Chinese).
+
+
+## อัปเดตแก้ไขรูปภาพและสัดส่วนหน้าเว็บ
+- ฝังรูปหมวดหมู่และรูปสินค้าหลักไว้ใน HTML โดยตรง เพื่อลดปัญหา path รูปไม่พบหลังอัปโหลด
+- ปรับหัวข้อหมวดหมู่ให้เล็กลงและจัดระยะห่าง/สัดส่วนการ์ดใหม่
+- ให้อัปโหลดไฟล์ทั้งหมดจาก ZIP นี้เข้า GitHub โดยรักษาไฟล์ index.html, category.html และ style.css ไว้ที่ระดับรากของ repository
