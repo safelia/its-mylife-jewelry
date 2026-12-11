@@ -954,3 +954,174 @@ html[data-lang="zh"] h1,html[data-lang="zh"] h2,html[data-lang="zh"] h3{font-fam
  .category-page-grid .product-info strong{font-size:11px}
  .category-page-grid .add-button{width:calc(100% - 20px);margin:5px 10px 10px;padding:9px 6px;font-size:13px}
 }
+
+
+/* Unified luxury navigation — shared across home, collections and custom studio */
+.site-header.unified-header{
+  height:84px;
+  padding:0 clamp(22px,4.2vw,68px);
+  display:grid;
+  grid-template-columns:190px minmax(0,1fr) 250px;
+  align-items:center;
+  gap:clamp(12px,1.6vw,26px);
+  background:rgba(255,253,251,.97);
+  border-bottom:1px solid #eaded9;
+  box-shadow:0 5px 22px rgba(71,37,43,.035);
+  backdrop-filter:blur(16px);
+}
+.unified-header .brand{min-width:0}
+.unified-header .brand span{
+  font:500 31px/1 var(--serif);
+  letter-spacing:-.045em;
+  color:#302629;
+}
+.unified-header .brand small{
+  margin-top:7px;
+  font:500 8px/1 var(--latin);
+  letter-spacing:.52em;
+  color:#b93d59;
+  text-align:center;
+}
+.unified-header .nav{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(10px,1.45vw,24px);
+  min-width:0;
+}
+.unified-header .nav a{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:38px;
+  padding:7px 2px;
+  color:#51464a;
+  font:500 16px/1.2 var(--thai);
+  letter-spacing:0;
+  white-space:nowrap;
+  text-decoration:none;
+  border-radius:999px;
+  transition:color .2s ease,background .2s ease,padding .2s ease;
+}
+.unified-header .nav a:after{display:none}
+.unified-header .nav a:hover,
+.unified-header .nav a.active{
+  color:#a92d4c;
+  background:linear-gradient(100deg,#fbe6e8,#fff0ef);
+  padding-left:15px;
+  padding-right:15px;
+}
+.unified-header .header-actions{
+  display:flex;
+  align-items:center;
+  justify-self:end;
+  gap:clamp(7px,.8vw,13px);
+  min-width:0;
+}
+.unified-header .language-picker{
+  min-height:40px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:5px 11px 5px 13px;
+  border:1px solid #e8d7d5;
+  border-radius:999px;
+  background:#fff;
+  color:#76666a;
+}
+.unified-header .language-picker .language-label{
+  font:500 8px/1 var(--latin);
+  letter-spacing:.16em;
+  color:#9c858a;
+}
+.unified-header .language-picker select{
+  min-width:40px;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:#392f32;
+  font:500 12px/1 var(--latin);
+}
+.unified-header .header-icon-link,
+.unified-header .favorite-indicator,
+.unified-header .cart-icon-button{
+  position:relative;
+  width:38px;
+  height:38px;
+  min-width:38px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  background:transparent;
+  color:#46383d;
+  text-decoration:none;
+  cursor:pointer;
+  transition:background .2s ease,color .2s ease,transform .2s ease;
+}
+.unified-header .header-icon-link svg{
+  width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.55;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+.unified-header .favorite-indicator{font:400 25px/1 var(--latin)}
+.unified-header .cart-icon-button svg{
+  width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.5;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+.unified-header .cart-icon-button b{
+  position:absolute;right:-1px;top:-1px;
+  min-width:17px;height:17px;padding:0 4px;
+  display:inline-flex;align-items:center;justify-content:center;
+  border-radius:99px;background:#c83e5d;color:white;
+  font:600 9px/1 var(--latin);
+}
+.unified-header .header-icon-link:hover,
+.unified-header .favorite-indicator:hover,
+.unified-header .cart-icon-button:hover{
+  color:#b92f4c;background:#fff0f1;transform:translateY(-1px);
+}
+.unified-header .menu-toggle{display:none}
+@media(max-width:1180px){
+ .site-header.unified-header{grid-template-columns:160px minmax(0,1fr) 220px;padding-left:22px;padding-right:22px;gap:10px}
+ .unified-header .brand span{font-size:28px}
+ .unified-header .nav{gap:7px}
+ .unified-header .nav a{font-size:14px}
+ .unified-header .header-actions{gap:5px}
+ .unified-header .language-picker .language-label{display:none}
+}
+@media(max-width:900px){
+ .site-header.unified-header{height:72px;grid-template-columns:auto 1fr auto;padding:0 17px;gap:10px}
+ .unified-header .brand span{font-size:27px}
+ .unified-header .brand small{font-size:7px;margin-top:6px}
+ .unified-header .menu-toggle{display:block;grid-column:3;grid-row:1;font-size:22px;color:#4b3a40}
+ .unified-header .header-actions{grid-column:2;grid-row:1;justify-self:end;gap:4px}
+ .unified-header .header-actions .language-picker{min-height:35px;padding:4px 8px}
+ .unified-header .header-actions .language-picker .language-label{display:none}
+ .unified-header .header-actions .header-icon-link,
+ .unified-header .header-actions .favorite-indicator,
+ .unified-header .header-actions .cart-icon-button{width:32px;height:34px;min-width:32px}
+ .unified-header .header-actions .favorite-indicator{font-size:22px}
+ .unified-header .header-actions .cart-icon-button svg{width:19px;height:19px}
+ .unified-header .nav{
+   display:none;position:absolute;top:72px;left:0;right:0;z-index:40;
+   padding:12px 20px 18px;background:rgba(255,253,251,.99);
+   border-bottom:1px solid #eaded9;box-shadow:0 14px 25px rgba(71,37,43,.08);
+   flex-direction:column;align-items:stretch;gap:3px;
+ }
+ body.nav-open .site-header.unified-header .nav{display:flex}
+ .unified-header .nav a{justify-content:flex-start;padding:10px 14px;font-size:16px}
+ .unified-header .nav a:hover,.unified-header .nav a.active{padding-left:18px;padding-right:18px}
+}
+@media(max-width:420px){
+ .site-header.unified-header{padding:0 11px;grid-template-columns:118px minmax(0,1fr) 32px;gap:4px}
+ .unified-header .brand span{font-size:24px}
+ .unified-header .brand small{font-size:6px;letter-spacing:.46em}
+ .unified-header .header-actions{gap:1px}
+ .unified-header .header-actions .language-picker{padding:3px 6px}
+ .unified-header .header-actions .language-picker select{min-width:33px;font-size:10px}
+ .unified-header .header-actions .header-icon-link,
+ .unified-header .header-actions .favorite-indicator,
+ .unified-header .header-actions .cart-icon-button{width:28px;min-width:28px}
+}
