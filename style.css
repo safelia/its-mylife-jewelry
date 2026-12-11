@@ -1326,3 +1326,191 @@ body .atelier-panel,body .atelier-preview{color:#403235}
   body .atelier-heading h1{font-size:30px !important}
   body .panel-title h2{font-size:20px !important}
 }
+
+
+/* =========================================================
+   CART DRAWER REBUILD — fixed overlay, editorial image header
+   The cart must float above the page, never sit after the footer.
+   ========================================================= */
+#cart-drawer.cart-drawer{
+  position:fixed !important;
+  top:0 !important;right:0 !important;bottom:0 !important;
+  width:min(470px,100vw) !important;
+  height:100vh !important;height:100dvh !important;
+  margin:0 !important;
+  padding:0 !important;
+  display:flex !important;
+  flex-direction:column !important;
+  background:#FFFCFA !important;
+  color:#34272A !important;
+  z-index:1200 !important;
+  overflow:hidden !important;
+  box-shadow:-18px 0 60px rgba(57,25,34,.18) !important;
+  transform:translateX(105%) !important;
+  transition:transform .38s cubic-bezier(.22,.75,.25,1) !important;
+  visibility:hidden !important;
+}
+#cart-drawer.cart-drawer.open{
+  transform:translateX(0) !important;
+  visibility:visible !important;
+}
+#cart-drawer .cart-head{
+  position:relative !important;
+  isolation:isolate !important;
+  min-height:220px !important;
+  flex:0 0 220px !important;
+  display:flex !important;
+  align-items:flex-end !important;
+  justify-content:space-between !important;
+  gap:18px !important;
+  padding:28px 30px !important;
+  border:0 !important;
+  background:
+    linear-gradient(90deg,rgba(65,25,35,.70),rgba(95,34,48,.18)),
+    linear-gradient(0deg,rgba(49,22,30,.40),transparent 75%),
+    url("assets/cart-banner.webp") center 43% / cover no-repeat !important;
+}
+#cart-drawer .cart-head h2{
+  position:relative !important;
+  z-index:1 !important;
+  margin:0 !important;
+  color:#fff !important;
+  font-family:"Athiti",sans-serif !important;
+  font-size:32px !important;
+  line-height:1.1 !important;
+  font-weight:600 !important;
+  letter-spacing:.01em !important;
+  text-shadow:0 2px 18px rgba(40,12,20,.35) !important;
+}
+#cart-drawer .cart-head button{
+  position:absolute !important;
+  z-index:2 !important;
+  top:18px !important;right:18px !important;
+  width:38px !important;height:38px !important;
+  display:grid !important;place-items:center !important;
+  border:1px solid rgba(255,255,255,.75) !important;
+  border-radius:50% !important;
+  background:rgba(45,20,27,.28) !important;
+  color:#fff !important;
+  font-size:24px !important;line-height:1 !important;
+  cursor:pointer !important;
+  transition:background .2s,transform .2s !important;
+}
+#cart-drawer .cart-head button:hover{
+  background:rgba(45,20,27,.62) !important;
+  transform:rotate(90deg) !important;
+}
+#cart-drawer #cart-items{
+  flex:1 1 auto !important;
+  min-height:120px !important;
+  overflow-y:auto !important;
+  padding:28px 30px !important;
+  background:#FFFCFA !important;
+}
+#cart-drawer .empty-cart{
+  min-height:190px !important;
+  margin:0 !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:14px !important;
+  color:#79676A !important;
+  font-family:"Athiti",sans-serif !important;
+  font-size:19px !important;
+  font-weight:500 !important;
+  text-align:center !important;
+}
+#cart-drawer .empty-cart::before{
+  content:"♡" !important;
+  display:grid !important;
+  place-items:center !important;
+  width:62px !important;height:62px !important;
+  border:1px solid #E8B9BF !important;
+  border-radius:50% !important;
+  color:#D94A63 !important;
+  font-family:"Cormorant Garamond",serif !important;
+  font-size:38px !important;
+  line-height:1 !important;
+  background:linear-gradient(145deg,#FFF7F5,#F9E4E4) !important;
+}
+#cart-drawer .cart-item{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:16px !important;
+  padding:18px 0 !important;
+  border-bottom:1px solid #F0DFDC !important;
+  color:#443538 !important;
+  font-family:"Athiti",sans-serif !important;
+  font-size:18px !important;
+}
+#cart-drawer .cart-item strong{
+  color:#B93650 !important;
+  font-family:"DM Sans",sans-serif !important;
+  font-size:15px !important;
+}
+#cart-drawer .cart-total{
+  flex:0 0 auto !important;
+  display:flex !important;
+  justify-content:space-between !important;
+  align-items:center !important;
+  gap:18px !important;
+  padding:22px 30px 14px !important;
+  border-top:1px solid #EEDBD8 !important;
+  background:#FFFCFA !important;
+  color:#514143 !important;
+  font-family:"Athiti",sans-serif !important;
+  font-size:18px !important;
+}
+#cart-drawer .cart-total strong{
+  color:#B93650 !important;
+  font-family:"DM Sans",sans-serif !important;
+  font-size:22px !important;
+  font-weight:600 !important;
+}
+#cart-drawer .checkout{
+  flex:0 0 auto !important;
+  width:calc(100% - 60px) !important;
+  min-height:54px !important;
+  margin:0 30px 30px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  border:0 !important;
+  border-radius:2px !important;
+  background:linear-gradient(105deg,#C93E59 0%,#E5556C 55%,#F58A96 100%) !important;
+  color:#fff !important;
+  font-family:"Athiti",sans-serif !important;
+  font-size:19px !important;
+  font-weight:600 !important;
+  letter-spacing:.02em !important;
+  box-shadow:0 8px 22px rgba(217,74,99,.20) !important;
+  cursor:pointer !important;
+}
+#cart-drawer .checkout:hover{
+  background:linear-gradient(105deg,#B8324D 0%,#D94A63 55%,#E97887 100%) !important;
+}
+#scrim.scrim{
+  position:fixed !important;
+  inset:0 !important;
+  display:block !important;
+  background:rgba(35,20,24,.52) !important;
+  opacity:0 !important;
+  visibility:hidden !important;
+  z-index:1190 !important;
+  transition:opacity .3s ease,visibility .3s ease !important;
+  cursor:pointer !important;
+}
+#scrim.scrim.show{
+  opacity:1 !important;
+  visibility:visible !important;
+}
+@media(max-width:520px){
+  #cart-drawer.cart-drawer{width:100vw !important}
+  #cart-drawer .cart-head{min-height:190px !important;flex-basis:190px !important;padding:24px !important}
+  #cart-drawer .cart-head h2{font-size:29px !important}
+  #cart-drawer #cart-items{padding:22px 24px !important}
+  #cart-drawer .cart-total{padding:18px 24px 12px !important}
+  #cart-drawer .checkout{width:calc(100% - 48px) !important;margin:0 24px 24px !important}
+}
