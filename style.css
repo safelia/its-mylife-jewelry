@@ -988,3 +988,77 @@ footer .brand small{color:#FC9994}
 .products-top h2,.atelier-heading h1,.panel-title h2,.preview-heading h2{
   font-weight:600;
 }
+
+
+/* =========================================================
+   NEW SIGNATURE PINK GRADIENT — sampled from user's swatch
+   Main swatch: #E5556C
+   ========================================================= */
+:root{
+  --brand-pink:#E5556C;
+  --brand-pink-deep:#D9435E;
+  --brand-pink-mid:#E5556C;
+  --brand-pink-light:#F17B88;
+  --brand-pink-pale:#F8A3A5;
+  --brand-gradient:linear-gradient(115deg,#D9435E 0%,#E5556C 48%,#F17B88 100%);
+  --brand-gradient-soft:linear-gradient(135deg,#FCE9E8 0%,#F8D8D7 48%,#F4C2C4 100%);
+  --brand-gradient-wash:linear-gradient(120deg,#FFFAF8 0%,#FDF0EE 52%,#FBE4E2 100%);
+  --brand-rose:#E5556C;
+  --brand-rose-deep:#D9435E;
+  --brand-rose-soft:#F17B88;
+}
+
+/* Gradient identity on both the homepage and custom studio */
+.announcement{background:var(--brand-gradient)}
+.site-header{border-bottom:1px solid #F3D9D8}
+.nav a:hover,.nav .active{color:#E5556C;border-image:var(--brand-gradient) 1}
+.header-actions button,.heart,.text-link{color:#E5556C}
+.hero{background:var(--brand-gradient-wash)}
+.hero-art{background:var(--brand-gradient-soft)}
+.hero-art:before{border-color:#E5556C66;box-shadow:0 0 0 12px #fff5,0 0 0 28px #F17B881c}
+.halo{border-color:#E5556C88;box-shadow:0 0 0 10px #fff5,0 0 0 22px #F17B8826,0 22px 65px #D9435E20}
+.gem{color:#E5556C}
+.gem-two{color:#F17B88}
+.hero .eyebrow,.hero h1 em,.section .eyebrow,.newsletter .eyebrow,
+.section h2 em,.newsletter h2 em,.products-top h2 em{color:#E5556C}
+.button,.save-design{background:var(--brand-gradient);border-color:#E5556C;color:#fff}
+.button:hover,.save-design:hover{background:linear-gradient(115deg,#C93450 0%,#D9435E 48%,#E96B7C 100%);border-color:#D9435E}
+.benefits{border-top:3px solid transparent;border-image:var(--brand-gradient) 1}
+.benefits span,.category-art{color:#E5556C}
+.category-art,.category:nth-child(n) .category-art{background:var(--brand-gradient-soft);border-color:#F4D1D0}
+.category small{color:#E5556C}
+.products{background:linear-gradient(135deg,#F9EFEB 0%,#F8E9E6 55%,#FCEDEB 100%)}
+.search-wrap{border-color:#F1A0A5;color:#E5556C}
+.product-image,.image-b,.image-c,.image-d{background:var(--brand-gradient-wash)}
+.placeholder-jewel{color:#E5556C;text-shadow:0 8px 20px #D9435E30}
+.tag{background:var(--brand-gradient)}
+.product-info strong{color:#D9435E}
+.add-button{border-color:#E5556C;color:#D9435E}
+.add-button:hover{background:var(--brand-gradient);border-color:#E5556C}
+.collection-banner{background:var(--brand-gradient)}
+.collection-banner:before,.collection-banner:after{border-color:#fff5}
+.newsletter{border-top:3px solid transparent;border-image:var(--brand-gradient) 1}
+footer{border-top:3px solid #E5556C}
+footer .brand small{color:#F8A3A5}
+.cart-head h2,.cart-total strong{color:#D9435E}
+
+/* Custom bracelet studio accents */
+.atelier-heading h1 span,.atelier-kicker,.heading-index b,.panel-title>span{color:#E5556C}
+.stone-option.active{border-color:#E5556C;background:#FFF0EF}
+.stone-option em{color:#E5556C}
+.drag-instruction{background:var(--brand-gradient-wash);color:#A65B68}
+.drag-instruction span{color:#E5556C}
+.choice-row button.active{background:var(--brand-gradient);border-color:#E5556C}
+.bracelet-bead:hover{border-color:#E5556C;box-shadow:0 0 0 4px #E5556C24,inset -4px -5px 7px #0002,inset 3px 3px 8px #ffffffb8}
+.bracelet-bead.drop-target{outline-color:#E5556C;box-shadow:0 0 0 6px #E5556C24,inset -4px -5px 7px #0002,inset 3px 3px 8px #ffffffb8}
+.bracelet-bead.empty-slot:hover{border-color:#E5556C;background:#E5556C12!important}
+.bracelet-bead.empty-slot.drop-target{border-color:#E5556C;background:#E5556C1A!important}
+#selected-stones span{background:#FCE5E5;color:#C83D58}
+.reset-design{border-color:#EFA5A9;color:#D9435E}
+.save-feedback{color:#66846d}
+
+/* Subtle pink gradient text details */
+.hero h1 em,.section h2 em,.products-top h2 em{
+  background:linear-gradient(100deg,#D9435E 0%,#E5556C 55%,#F17B88 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
