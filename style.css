@@ -723,3 +723,31 @@ body.checkout-open{overflow:hidden}
 }
 .product-card:hover .product-image>img{transform:scale(1.045)}
 .product-image .heart,.product-image .tag{z-index:2}
+
+
+/* Product images: embedded locally in the page for reliable Render display */
+.product-image{
+  position:relative;
+  display:block;
+  overflow:hidden;
+  background:#f7eeeb;
+  isolation:isolate;
+}
+.product-image>img{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:none;
+  object-fit:cover;
+  object-position:center;
+  opacity:1;
+  visibility:visible;
+}
+.product-image .heart,
+.product-image .tag{
+  position:absolute;
+  z-index:2;
+}
