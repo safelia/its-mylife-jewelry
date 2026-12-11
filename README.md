@@ -1,11 +1,24 @@
-# It's mylife jewelry
+# It's mylife jewelry — Cart & Checkout update
 
-Responsive static storefront prototype for Render.
+Responsive static storefront for Render.
 
-## Deploy
-Create a new **Static Site** on Render and connect this repository.
-- Build command: leave blank
-- Publish directory: `.`
-- `render.yaml` is included for Blueprint deployment.
+## Included in this version
+- Persistent browser cart (`localStorage`): cart contents remain after refresh on the same browser/device.
+- Increase/decrease quantities and remove products.
+- Automatic subtotal, shipping fee, free-shipping threshold and grand total.
+- Checkout form for recipient name, phone, address, postcode, shipping option and order note.
+- Generates a copyable order summary with a reference number.
+- Mobile-friendly cart and checkout layout.
 
-Product photos, real inventory, checkout/payment gateway, accounts and admin are not connected yet. The cart is a front-end demo and resets on page reload.
+## Shipping settings
+Edit `app.js` near the top:
+- `FREE_SHIPPING_THRESHOLD = 1500`
+- `SHIPPING_RATES = { standard: 50, express: 80 }`
+
+These are starter values and should be changed to the shop's actual carrier rates and policy before accepting real orders.
+
+## Important limitations
+This is still a **static front-end website**. Checkout currently prepares a copyable order summary in the customer's browser; it does not send orders to the shop, store orders in a central database, verify stock, accept payments, create carrier labels, or provide parcel tracking. A backend/order service and a payment provider or manual payment workflow must be connected before using it as a live online store.
+
+## Deploy on Render
+Connect the GitHub repository as a Static Site. Build command: blank. Publish directory: `.`. `render.yaml` is included.

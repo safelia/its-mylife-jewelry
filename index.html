@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Athiti:wght@300;400;500;600;700&family=Bebas+Neue&family=Ma+Shan+Zheng&family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=editorial-redesign-20261211">
+  <link rel="stylesheet" href="style.css?v=cart-checkout-20261211">
 
 </head>
 <body>
@@ -86,8 +86,37 @@
 
   <footer><a class="brand" href="#"><span>It's mylife</span><small>J E W E L R Y</small></a><p data-i18n="footerText">Handcrafted with love, made for you.</p><small>© 2026 It's mylife jewelry. All rights reserved.</small></footer>
 
-  <aside class="cart-drawer" id="cart-drawer" aria-label="ตะกร้าสินค้า" data-i18n-aria="cartAria"><div class="cart-head"><h2 data-i18n="cartTitle">ตะกร้าสินค้า</h2><button onclick="toggleCart()" aria-label="ปิด">×</button></div><div id="cart-items"><p class="empty-cart"><span data-i18n="emptyCart">ยังไม่มีสินค้าในตะกร้า</span></p></div><div class="cart-total"><span data-i18n="total">ยอดรวม</span><strong id="cart-total">฿0</strong></div><button class="button checkout"  data-i18n="checkout">ดำเนินการสั่งซื้อ</button></aside>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="ตะกร้าสินค้า" data-i18n-aria="cartAria">
+    <div class="cart-head"><h2 data-i18n="cartTitle">ตะกร้าสินค้า</h2><button onclick="toggleCart()" aria-label="ปิด">×</button></div>
+    <div id="cart-items"><p class="empty-cart">ยังไม่มีสินค้าในตะกร้า</p></div>
+    <div class="cart-calculation">
+      <div><span>ยอดสินค้า</span><strong id="cart-subtotal">฿0</strong></div>
+      <div><span>ค่าจัดส่งโดยประมาณ</span><strong id="cart-shipping">฿50</strong></div>
+      <div class="cart-grand-total"><span>ยอดรวมสุทธิ</span><strong id="cart-total">฿0</strong></div>
+      <small id="shipping-hint">ซื้อครบ ฿1,500 ส่งฟรี (จัดส่งมาตรฐาน)</small>
+    </div>
+    <button class="button checkout" data-i18n="checkout" type="button">ดำเนินการสั่งซื้อ</button>
+  </aside>
   <div class="scrim" id="scrim" onclick="toggleCart()"></div>
+  <section class="checkout-modal" id="checkout-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+    <div class="checkout-card">
+      <div class="checkout-head"><div><p class="eyebrow">IT'S MYLIFE · ORDER</p><h2 id="checkout-title">ข้อมูลสำหรับจัดส่ง</h2></div><button type="button" class="checkout-close" id="checkout-close" aria-label="ปิด">×</button></div>
+      <form id="checkout-form">
+        <div class="checkout-fields">
+          <label>ชื่อ-นามสกุล<input name="customerName" autocomplete="name" required maxlength="100" placeholder="ชื่อผู้รับพัสดุ"></label>
+          <label>เบอร์โทรศัพท์<input name="phone" type="tel" autocomplete="tel" required pattern="[0-9+()\- ]{9,20}" placeholder="08X-XXX-XXXX"></label>
+          <label class="full-field">ที่อยู่จัดส่ง<textarea name="address" autocomplete="street-address" required rows="3" maxlength="500" placeholder="บ้านเลขที่ ถนน ตำบล/แขวง อำเภอ/เขต จังหวัด"></textarea></label>
+          <label>รหัสไปรษณีย์<input name="postcode" inputmode="numeric" autocomplete="postal-code" required pattern="[0-9]{5}" maxlength="5" placeholder="รหัสไปรษณีย์ 5 หลัก"></label>
+          <label>วิธีจัดส่ง<select name="shipping" id="shipping-method"><option value="standard">มาตรฐาน · ฿50 (ครบ ฿1,500 ส่งฟรี)</option><option value="express">ด่วน · ฿80</option></select></label>
+          <label class="full-field">หมายเหตุถึงร้าน (ไม่บังคับ)<textarea name="note" rows="2" maxlength="300" placeholder="เช่น ฝากโทรก่อนจัดส่ง"></textarea></label>
+        </div>
+        <div class="checkout-summary" id="checkout-summary"></div>
+        <p class="checkout-disclaimer">ตรวจสอบรายการและยอดชำระก่อนยืนยัน ระบบนี้จะจัดเตรียมสรุปคำสั่งซื้อให้ร้านค้า แต่ยังไม่รับชำระเงินออนไลน์</p>
+        <button class="button checkout-submit" type="submit">ยืนยันและสร้างสรุปคำสั่งซื้อ <span>→</span></button>
+      </form>
+      <div class="order-result" id="order-result" hidden aria-live="polite"></div>
+    </div>
+  </section>
   <script src="app.js"></script>
 </body>
 </html>

@@ -54,7 +54,35 @@ const productNames = {
   floral:{th:"ต่างหู Floral",en:"Floral Earrings",zh:"花朵耳饰"}
 };
 let currentLanguage = localStorage.getItem("mylife-language") || "th";
+const CART_KEY = "its-mylife-cart-v2";
+const FREE_SHIPPING_THRESHOLD = 1500;
+const SHIPPING_RATES = { standard: 50, express: 80 }; // แก้ราคาได้ตามเรทขนส่งจริง
 let cart = [];
+try { cart = JSON.parse(localStorage.getItem(CART_KEY) || "[]"); } catch { cart = []; }
+cart = Array.isArray(cart) ? cart.filter(x => x && typeof x.id === "string" && Number.isFinite(Number(x.price)) && Number(x.price) >= 0).map(x => ({id:x.id,price:Number(x.price),qty:Math.max(1,Math.min(99,Number(x.qty)||1))})) : [];
+let selectedShipping = "standard";
+function money(value){ return "฿" + Number(value||0).toLocaleString("th-TH"); }
+function cartSubtotal(){ return cart.reduce((sum,item)=>sum+item.price*item.qty,0); }
+function shippingCost(method=selectedShipping){
+  if(method === "standard" && cartSubtotal() >= FREE_SHIPPING_THRESHOLD) return 0;
+  return SHIPPING_RATES[method] ?? SHIPPING_RATES.standard;
+}
+function saveCart(){ localStorage.setItem(CART_KEY,JSON.stringify(cart)); }
+function changeQty(id,delta){ const item=cart.find(x=>x.id===id); if(!item)return; item.qty=Math.max(1,Math.min(99,item.qty+delta)); saveCart(); renderCart(); }
+function removeFromCart(id){ cart=cart.filter(x=>x.id!==id); saveCart(); renderCart(); }
+function closeCheckout(){ const modal=document.getElementById("checkout-modal"); modal.classList.remove("open"); modal.setAttribute("aria-hidden","true"); document.body.classList.remove("checkout-open"); }
+function openCheckout(){
+  if(!cart.length){ alert(currentLanguage==="en"?"Your bag is empty.":currentLanguage==="zh"?"购物袋还是空的。":"กรุณาเลือกสินค้าก่อนดำเนินการสั่งซื้อ"); return; }
+  document.getElementById("cart-drawer").classList.remove("open");
+  document.getElementById("scrim").classList.remove("show");
+  const modal=document.getElementById("checkout-modal"); modal.classList.add("open"); modal.setAttribute("aria-hidden","false"); document.body.classList.add("checkout-open");
+  document.getElementById("order-result").hidden=true; document.getElementById("checkout-form").hidden=false; renderCheckoutSummary();
+}
+function renderCheckoutSummary(){
+  const subtotal=cartSubtotal(),ship=shippingCost(selectedShipping),total=subtotal+ship;
+  document.getElementById("checkout-summary").innerHTML=`<div><span>ยอดสินค้า (${cart.reduce((n,x)=>n+x.qty,0)} ชิ้น)</span><b>${money(subtotal)}</b></div><div><span>ค่าจัดส่ง</span><b>${ship===0?"ฟรี":money(ship)}</b></div><div class="summary-total"><span>ยอดชำระทั้งหมด</span><b>${money(total)}</b></div>`;
+}
+
 
 function setLanguage(language) {
   currentLanguage = translations[language] ? language : "th";
@@ -92,19 +120,25 @@ function productIdFromName(name) {
 function addToCart(name, price) {
   const id = productIdFromName(name);
   const found = cart.find(x => x.id === id);
-  if (found) found.qty++;
-  else cart.push({id, price, qty:1});
-  renderCart();
+  if (found) found.qty = Math.min(99,found.qty+1);
+  else cart.push({id, price:Number(price), qty:1});
+  saveCart(); renderCart();
   document.getElementById("cart-drawer").classList.add("open");
   document.getElementById("scrim").classList.add("show");
 }
 function renderCart() {
   const t = translations[currentLanguage];
-  document.getElementById("cart-count").textContent = cart.reduce((n,x)=>n+x.qty,0);
+  const count=cart.reduce((n,x)=>n+x.qty,0),subtotal=cartSubtotal(),ship=shippingCost(),total=subtotal+ship;
+  document.getElementById("cart-count").textContent=count;
   document.getElementById("cart-items").innerHTML = cart.length
-    ? cart.map(x => `<div class="cart-item"><span>${productName(x.id)} × ${x.qty}</span><strong>฿${(x.price*x.qty).toLocaleString("en-US")}</strong></div>`).join("")
+    ? cart.map(x => `<div class="cart-item"><div class="cart-item-main"><b>${productName(x.id)}</b><small>${money(x.price)} / ชิ้น</small><div class="quantity-control"><button type="button" aria-label="ลดจำนวน" onclick="changeQty('${x.id}',-1)">−</button><span>${x.qty}</span><button type="button" aria-label="เพิ่มจำนวน" onclick="changeQty('${x.id}',1)">+</button><button type="button" class="remove-item" onclick="removeFromCart('${x.id}')">ลบ</button></div></div><strong>${money(x.price*x.qty)}</strong></div>`).join("")
     : `<p class="empty-cart">${t.emptyCart}</p>`;
-  document.getElementById("cart-total").textContent = "฿" + cart.reduce((n,x)=>n+x.price*x.qty,0).toLocaleString("en-US");
+  document.getElementById("cart-subtotal").textContent=money(subtotal);
+  document.getElementById("cart-shipping").textContent=ship===0?"ฟรี":money(ship);
+  document.getElementById("cart-total").textContent=money(total);
+  document.getElementById("shipping-hint").textContent=subtotal>=FREE_SHIPPING_THRESHOLD?"คุณได้รับสิทธิ์จัดส่งมาตรฐานฟรีแล้ว":`ซื้ออีก ${money(FREE_SHIPPING_THRESHOLD-subtotal)} เพื่อรับสิทธิ์ส่งฟรี (จัดส่งมาตรฐาน)`;
+  const checkout=document.querySelector(".checkout"); if(checkout) checkout.disabled=!cart.length;
+  if(document.getElementById("checkout-modal")?.classList.contains("open")) renderCheckoutSummary();
 }
 function toggleCart() {
   document.getElementById("cart-drawer").classList.toggle("open");
@@ -120,7 +154,24 @@ document.querySelectorAll(".heart").forEach(button => button.addEventListener("c
   button.textContent = button.textContent === "♡" ? "♥" : "♡";
   button.style.color = "#a94f68";
 }));
-document.querySelector(".checkout").addEventListener("click",()=>alert(translations[currentLanguage].checkoutAlert));
+document.querySelector(".checkout").addEventListener("click",openCheckout);
+document.getElementById("checkout-close").addEventListener("click",closeCheckout);
+document.getElementById("checkout-modal").addEventListener("click",event=>{if(event.target.id==="checkout-modal")closeCheckout();});
+document.getElementById("shipping-method").addEventListener("change",event=>{selectedShipping=event.target.value;renderCheckoutSummary();});
+document.getElementById("checkout-form").addEventListener("submit",event=>{
+  event.preventDefault(); if(!cart.length)return;
+  const form=event.currentTarget, data=Object.fromEntries(new FormData(form).entries());
+  const subtotal=cartSubtotal(),ship=shippingCost(data.shipping),total=subtotal+ship;
+  const orderId="IML-"+new Date().toISOString().slice(2,10).replace(/-/g,"")+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
+  const lines=cart.map(x=>`• ${productName(x.id)} × ${x.qty} = ${money(x.price*x.qty)}`).join("\n");
+  const summary=`คำสั่งซื้อ ${orderId}\nชื่อผู้รับ: ${data.customerName}\nโทร: ${data.phone}\nที่อยู่: ${data.address} ${data.postcode}\nวิธีจัดส่ง: ${data.shipping==="express"?"ด่วน":"มาตรฐาน"}\n\n${lines}\nยอดสินค้า: ${money(subtotal)}\nค่าจัดส่ง: ${ship===0?"ฟรี":money(ship)}\nยอดรวม: ${money(total)}\nหมายเหตุ: ${data.note||"-"}`;
+  document.getElementById("checkout-form").hidden=true;
+  const result=document.getElementById("order-result"); result.hidden=false;
+  result.innerHTML=`<p class="order-success-mark">✓</p><h3>เตรียมสรุปคำสั่งซื้อเรียบร้อย</h3><p>เลขอ้างอิง: <b>${orderId}</b></p><pre id="order-summary-text"></pre><button type="button" class="button" id="copy-order">คัดลอกสรุปคำสั่งซื้อ</button><button type="button" class="order-back" id="back-shopping">กลับไปเลือกสินค้า</button><p class="checkout-disclaimer">ร้านค้ายังไม่ได้รับคำสั่งซื้อนี้โดยอัตโนมัติ กรุณาส่งสรุปนี้ให้ร้านเพื่อยืนยันสต็อกและวิธีชำระเงิน</p>`;
+  document.getElementById("order-summary-text").textContent=summary;
+  document.getElementById("copy-order").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(summary);document.getElementById("copy-order").textContent="คัดลอกแล้ว ✓";}catch{document.getElementById("order-summary-text").focus();}});
+  document.getElementById("back-shopping").addEventListener("click",()=>{closeCheckout();document.getElementById("cart-drawer").classList.add("open");document.getElementById("scrim").classList.add("show");});
+});
 setLanguage(currentLanguage);
 
 
