@@ -323,3 +323,13 @@ html[lang="zh-CN"] .brand span {
  .wrist-buttons{gap:4px}
  .wrist-buttons button{font-size:12px}
 }
+
+/* Drag-and-place gemstone controls */
+.gem-choice{cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.gem-choice:active{cursor:grabbing}
+.gem-choice.painting{outline:2px solid #a85f70;outline-offset:2px;background:#f5e8e4}
+.bracelet-bead{position:absolute;left:50%;top:50%;padding:0;cursor:crosshair;appearance:none;-webkit-appearance:none;outline:0;transition:filter .15s,scale .15s;z-index:3}
+.bracelet-bead:hover,.bracelet-bead.drop-target{filter:brightness(1.12) saturate(1.2);scale:1.18;box-shadow:0 0 0 4px #a85f7040,0 5px 12px #4c353033}
+.bracelet-bead:focus-visible{box-shadow:0 0 0 4px #a85f7066}
+#chosen-stones .active-gem-chip{background:#76545a;color:#fff}
+@media(max-width:780px){.bracelet-bead{touch-action:manipulation}}
