@@ -54,3 +54,9 @@ Source and static assets were checked. A live browser automation session against
 - Hero decorative placeholder art is hidden when the real hero photograph is present.
 - Colors have been brightened and strengthened: rose berry is more saturated, ivory is cleaner, teal is deeper, and gold remains a fine border/accent.
 - Product and category image assets are retained locally and do not require external image hosting.
+
+
+## Palette update
+- Updated the site-wide palette to deep blue, sky blue, white, warm nude and blush pink.
+- Applied the palette consistently to the announcement bar, navigation, hero, buttons, product cards, category tabs, newsletter, cart and footer.
+- Retained restrained champagne-gold borders as a subtle frame accent.
