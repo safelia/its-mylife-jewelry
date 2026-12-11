@@ -18,6 +18,44 @@
 .hero-copy,.hero-index{position:relative!important;z-index:2!important;background:transparent!important}
 .hero-art{display:none!important}
 @media(max-width:760px){.hero-photo{object-position:62% center!important}.hero:before{background:linear-gradient(180deg,rgba(255,247,244,.96) 0%,rgba(255,247,244,.84) 42%,rgba(255,230,230,.12) 100%)!important}}
+
+/* HOMEPAGE TYPOGRAPHY REFINEMENT */
+.hero-copy{padding-top:88px!important;padding-bottom:68px!important}
+.hero h1{
+  font-family:"Cormorant Garamond",Georgia,serif!important;
+  font-size:clamp(42px,4.45vw,62px)!important;
+  font-weight:500!important;
+  line-height:1.06!important;
+  letter-spacing:-.018em!important;
+  margin:18px 0 20px!important;
+  max-width:680px!important;
+}
+.hero h1 em{
+  font-family:"Cormorant Garamond",Georgia,serif!important;
+  font-weight:500!important;
+  font-style:italic!important;
+  letter-spacing:-.012em!important;
+}
+.hero .eyebrow{
+  font-size:10px!important;
+  letter-spacing:.22em!important;
+}
+.hero .hero-thai{
+  font-family:"Athiti","IBM Plex Sans Thai",sans-serif!important;
+  font-size:17px!important;
+  font-weight:400!important;
+  line-height:1.75!important;
+}
+@media(max-width:760px){
+  .hero-copy{padding:52px 8% 38px!important}
+  .hero h1{
+    font-size:clamp(36px,8.2vw,48px)!important;
+    line-height:1.08!important;
+    margin:14px 0 17px!important;
+  }
+  .hero .hero-thai{font-size:16px!important}
+}
+
 </style>
 
 </head>
