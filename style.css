@@ -212,3 +212,114 @@ html[lang="zh-CN"] .brand span {
  .bracelet-preview{width:270px;height:270px}
  .stone-picker,.bracelet-preview-panel,.custom-summary{padding:18px}
 }
+
+
+/* Dedicated Custom Gemstone page — editorial atelier layout */
+.custom-page{background:#f4ebe5;min-height:100vh}
+.custom-page .site-header{position:relative}
+.custom-page .custom-nav{display:flex;gap:30px}
+.custom-page .custom-nav a{text-decoration:none;color:#55494b;font-size:13px;padding:12px 0}
+.custom-page .custom-nav a.active{color:#a85f70;border-bottom:1px solid #a85f70}
+.custom-page .custom-bag-link{font-size:23px;color:#624c4e;text-decoration:none}
+.custom-main{max-width:1440px;margin:0 auto;padding:52px 6.2% 90px}
+.custom-intro{display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid #d9c9c0;padding:0 0 27px;margin-bottom:34px}
+.custom-intro .eyebrow{font-size:10px;letter-spacing:.25em;margin:0 0 10px}
+.custom-intro h1{font:500 clamp(35px,4vw,54px)/1.08 "Cormorant Garamond","Athiti",serif;color:#30282a;margin:0}
+.custom-intro h1 span{color:#a85f70;font-style:italic}
+.custom-intro p:not(.eyebrow){font-size:14px;color:#817477;margin:12px 0 0}
+.custom-intro-mark{font:500 11px "DM Sans";letter-spacing:.18em;color:#a85f70;white-space:nowrap;padding-bottom:5px}
+.custom-intro-mark:first-letter{font-size:25px}
+.custom-workspace{display:grid;grid-template-columns:minmax(330px,.86fr) minmax(480px,1.14fr);gap:30px;align-items:start}
+.custom-controls{display:flex;flex-direction:column;gap:22px}
+.custom-block{background:#fbf7f3;border:1px solid #e6d8cf;padding:23px 24px 21px;box-shadow:0 8px 25px #6b45400a}
+.custom-block-heading{display:flex;gap:13px;align-items:flex-start;margin-bottom:19px}
+.custom-block-heading>span{font:500 12px "DM Sans";letter-spacing:.12em;color:#a85f70;border-right:1px solid #d8c3b9;padding:2px 13px 2px 0;min-width:34px}
+.custom-block-heading h2{font:500 20px "Athiti",sans-serif;color:#30282a;margin:0 0 2px}
+.custom-block-heading p{font-size:12px;color:#8b7e7c;margin:0}
+.gemstone-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.gem-choice{display:flex;align-items:center;gap:11px;min-height:64px;text-align:left;padding:9px 11px;border:1px solid #e1d4cc;background:#fffdfa;color:#30282a;cursor:pointer;transition:.18s}
+.gem-choice:hover{border-color:#bd8a91;transform:translateY(-1px)}
+.gem-choice.selected{border-color:#a85f70;background:#f8eeeb;box-shadow:inset 0 0 0 1px #a85f7020}
+.gem-choice .gem-dot{width:32px;height:32px;border-radius:50%;flex:0 0 32px;box-shadow:inset -4px -5px 8px #0002,inset 3px 3px 7px #fff9,0 2px 5px #0001}
+.gem-dot.rose{background:radial-gradient(circle at 30% 25%,#fff0f0,#d9a7b3 60%,#aa7887)}
+.gem-dot.moon{background:radial-gradient(circle at 30% 25%,#fff,#d9ded4 60%,#9ba59b)}
+.gem-dot.amethyst{background:radial-gradient(circle at 30% 25%,#e2cafa,#9a79bd 60%,#5d477d)}
+.gem-dot.jade{background:radial-gradient(circle at 30% 25%,#e0f0d9,#8eae91 60%,#547d63)}
+.gem-dot.tiger{background:radial-gradient(circle at 30% 25%,#f6c47b,#b7773d 60%,#75452b)}
+.gem-dot.lapis{background:radial-gradient(circle at 30% 25%,#7294d1,#345b9b 60%,#1c315c)}
+.gem-dot.obsidian{background:radial-gradient(circle at 30% 25%,#777,#29282d 60%,#090909)}
+.gem-dot.citrine{background:radial-gradient(circle at 30% 25%,#ffe7a0,#d7a13f 60%,#98651f)}
+.gem-choice span{display:flex;flex-direction:column;min-width:0}
+.gem-choice b{font-size:13px;font-weight:500;white-space:nowrap}
+.gem-choice small{font:10px "DM Sans";color:#948487;margin-top:2px}
+.gem-choice em{font-style:normal;margin-left:auto;color:#a85f70;font-size:17px;opacity:.55}
+.gem-choice.selected em{opacity:1}
+.selection-note{font-size:11px;color:#9a8b89;margin:13px 0 0}
+.size-buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.size-buttons button,.wrist-buttons button{height:46px;border:1px solid #d9c9c0;background:#fffdfa;color:#55494b;font:500 15px "DM Sans";cursor:pointer;transition:.18s}
+.size-buttons button small{font-size:10px;color:#8e7d7e}
+.size-buttons button.active,.wrist-buttons button.active{background:#76545a;color:#fff;border-color:#76545a}
+.size-buttons button.active small{color:#f4e4df}
+.size-buttons button:hover,.wrist-buttons button:hover{border-color:#a85f70}
+.wrist-buttons{display:grid;grid-template-columns:repeat(7,1fr) auto;gap:6px;align-items:center}
+.wrist-buttons button{height:39px;font-size:13px}
+.wrist-buttons>small{font:11px "DM Sans";color:#8e7d7e;padding-left:4px}
+.custom-preview-column{background:#fbf7f3;border:1px solid #e6d8cf;padding:20px 22px 18px;box-shadow:0 12px 35px #6b454010;position:sticky;top:22px}
+.preview-topline{display:flex;justify-content:space-between;gap:12px;font:500 9px "DM Sans";letter-spacing:.2em;color:#a17c78}
+#preview-live{color:#7f9a83}
+.custom-preview-stage{height:410px;margin-top:15px;position:relative;overflow:hidden;background:radial-gradient(ellipse at center,#fffdfa 0%,#f4eae3 72%,#eee0d7 100%);display:grid;place-items:center}
+.preview-orbit{position:absolute;border:1px solid #d8c5b8;border-radius:50%;width:320px;height:320px;transform:rotate(-22deg)}
+.orbit-two{width:360px;height:270px;transform:rotate(35deg);border-color:#e7d8ce}
+.bracelet-render{width:290px;height:290px;border-radius:50%;position:relative;z-index:2}
+.bracelet-bead{position:absolute;left:50%;top:50%;border-radius:50%;border:1px solid #ffffffa6;box-shadow:inset -4px -5px 7px #0002,inset 3px 3px 8px #ffffffb8,0 4px 8px #4c35301a}
+.bracelet-bead:after{content:"";position:absolute;left:22%;top:18%;width:27%;height:18%;border-radius:50%;background:#fff9;filter:blur(1px);transform:rotate(-28deg)}
+.preview-brand{position:absolute;z-index:1;display:flex;flex-direction:column;align-items:center;font:500 15px "Cormorant Garamond";letter-spacing:.24em;color:#9b7778}
+.preview-brand small{font:8px "DM Sans";letter-spacing:.2em;color:#b39b91;margin-top:5px}
+.preview-bottom{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:17px 0;border-bottom:1px solid #e6d8cf}
+.preview-bottom>div{display:flex;flex-direction:column;gap:5px}
+.preview-bottom span,.chosen-stones-line>span{font-size:11px;color:#918382}
+.preview-bottom strong{font:500 14px "DM Sans";color:#554347}
+.chosen-stones-line{display:flex;gap:14px;align-items:flex-start;padding:14px 0;min-height:52px}
+#chosen-stones{display:flex;flex-wrap:wrap;gap:6px}
+#chosen-stones span{font-size:11px;color:#76545a;background:#f0e3dc;padding:4px 9px;border-radius:20px}
+.custom-actions{display:flex;gap:10px;margin-top:5px}
+.custom-actions button{height:47px;cursor:pointer;font:500 13px "Athiti",sans-serif}
+.custom-reset-btn{width:36%;background:transparent;border:1px solid #bda8a0;color:#76545a}
+.custom-save-btn{flex:1;background:#76545a;border:1px solid #76545a;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 17px}
+.custom-save-btn:hover{background:#5f4147}
+.custom-save-feedback{font-size:12px;color:#66816b;min-height:18px;margin:10px 0 0}
+.custom-footnote{font-size:10px;color:#a0928e;line-height:1.7;margin:8px 0 0}
+@media(max-width:1050px){
+ .custom-main{padding-left:4%;padding-right:4%}
+ .custom-workspace{grid-template-columns:minmax(290px,.9fr) minmax(400px,1.1fr);gap:16px}
+ .custom-block{padding:18px}
+ .custom-preview-stage{height:360px}
+ .bracelet-render{transform:scale(.88)}
+}
+@media(max-width:780px){
+ .custom-page .site-header{height:74px;padding:0 4%}
+ .custom-page .custom-nav{display:none}
+ .custom-main{padding:35px 4% 60px}
+ .custom-intro{align-items:flex-start}
+ .custom-intro-mark{font-size:9px}
+ .custom-workspace{grid-template-columns:1fr}
+ .custom-preview-column{position:static;grid-row:1}
+ .custom-preview-stage{height:340px}
+ .custom-controls{grid-row:2}
+}
+@media(max-width:430px){
+ .custom-block{padding:16px 13px}
+ .gemstone-choices{gap:7px}
+ .gem-choice{padding:8px;gap:8px;min-height:60px}
+ .gem-choice .gem-dot{width:27px;height:27px;flex-basis:27px}
+ .gem-choice b{font-size:12px}
+ .custom-preview-column{padding:14px}
+ .custom-preview-stage{height:300px}
+ .bracelet-render{transform:scale(.78)}
+ .preview-orbit{transform:scale(.8) rotate(-22deg)}
+ .orbit-two{transform:scale(.8) rotate(35deg)}
+ .preview-bottom span{font-size:10px}
+ .preview-bottom strong{font-size:12px}
+ .wrist-buttons{gap:4px}
+ .wrist-buttons button{font-size:12px}
+}

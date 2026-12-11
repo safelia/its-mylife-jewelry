@@ -17,7 +17,7 @@
     <a class="brand" href="#"><span>It's mylife</span><small>J E W E L R Y</small></a>
     <button class="menu-toggle" aria-label="เปิดเมนู" onclick="document.body.classList.toggle('nav-open')">☰</button>
     <nav class="nav">
-      <a class="active" href="#home" data-i18n="navHome">หน้าแรก</a><a href="#shop" data-i18n="navShop">สินค้า</a><a href="#custom" data-i18n="navCustom">ออกแบบกำไล</a><a href="#collections" data-i18n="navCollections">คอลเลกชัน</a><a href="#story" data-i18n="navStory">เรื่องราวของเรา</a><a href="#contact" data-i18n="navContact">ติดต่อเรา</a>
+      <a class="active" href="#home" data-i18n="navHome">หน้าแรก</a><a href="#shop" data-i18n="navShop">สินค้า</a><a href="custom.html" data-i18n="navCustom">ออกแบบกำไล</a><a href="#collections" data-i18n="navCollections">คอลเลกชัน</a><a href="#story" data-i18n="navStory">เรื่องราวของเรา</a><a href="#contact" data-i18n="navContact">ติดต่อเรา</a>
     </nav>
     <div class="header-actions"><label class="language-picker" aria-label="เลือกภาษา"><span class="language-icon">文</span><span class="language-label">ภาษา</span><select id="language-select" onchange="setLanguage(this.value)" aria-label="เลือกภาษา"><option value="th">TH</option><option value="en">EN</option><option value="zh">中文</option></select></label><button aria-label="ค้นหา" data-i18n-aria="searchAria" onclick="document.getElementById('search').focus()">⌕</button><button aria-label="ตะกร้าสินค้า" data-i18n-aria="cartAria" onclick="toggleCart()">♡ <b id="cart-count">0</b></button></div>
   </header>
@@ -76,65 +76,7 @@
       <p class="demo-note" data-i18n="demoNote">* รูปและรายการสินค้าเป็นตัวอย่าง สามารถเปลี่ยนเป็นภาพและสินค้าจริงภายหลังได้</p>
     </section>
 
-
-    <section class="custom-studio" id="custom">
-      <div class="custom-heading">
-        <p class="eyebrow" data-i18n="customEyebrow">CREATE YOUR OWN</p>
-        <h2><span data-i18n="customTitle">ออกแบบกำไลหิน</span> <em data-i18n="customTitleEm">ในแบบของคุณ</em></h2>
-        <p data-i18n="customIntro">เลือกหินที่ชอบ จับคู่สีและขนาด แล้วสร้างชิ้นพิเศษที่เป็นคุณ</p>
-      </div>
-
-      <div class="custom-layout">
-        <div class="stone-picker">
-          <div class="custom-step"><span>01</span><div><b data-i18n="chooseStones">เลือกหินที่ชอบ</b><small data-i18n="chooseStonesHint">เลือกได้มากกว่าหนึ่งชนิด</small></div></div>
-          <div class="stone-grid" id="stone-grid">
-            <button class="stone-option" type="button" data-stone="rose" aria-pressed="true"><span class="stone-swatch swatch-rose"></span><b data-i18n="stoneRose">โรสควอตซ์</b><small>Rose Quartz</small></button>
-            <button class="stone-option" type="button" data-stone="moon" aria-pressed="false"><span class="stone-swatch swatch-moon"></span><b data-i18n="stoneMoon">มูนสโตน</b><small>Moonstone</small></button>
-            <button class="stone-option" type="button" data-stone="amethyst" aria-pressed="false"><span class="stone-swatch swatch-amethyst"></span><b data-i18n="stoneAmethyst">อเมทิสต์</b><small>Amethyst</small></button>
-            <button class="stone-option" type="button" data-stone="jade" aria-pressed="false"><span class="stone-swatch swatch-jade"></span><b data-i18n="stoneJade">หยก</b><small>Jade</small></button>
-            <button class="stone-option" type="button" data-stone="tiger" aria-pressed="false"><span class="stone-swatch swatch-tiger"></span><b data-i18n="stoneTiger">ไทเกอร์อาย</b><small>Tiger's Eye</small></button>
-            <button class="stone-option" type="button" data-stone="lapis" aria-pressed="false"><span class="stone-swatch swatch-lapis"></span><b data-i18n="stoneLapis">ลาพิสลาซูลี</b><small>Lapis Lazuli</small></button>
-            <button class="stone-option" type="button" data-stone="obsidian" aria-pressed="false"><span class="stone-swatch swatch-obsidian"></span><b data-i18n="stoneObsidian">ออบซิเดียน</b><small>Obsidian</small></button>
-            <button class="stone-option" type="button" data-stone="citrine" aria-pressed="false"><span class="stone-swatch swatch-citrine"></span><b data-i18n="stoneCitrine">ซิทริน</b><small>Citrine</small></button>
-          </div>
-          <p class="custom-hint" data-i18n="stoneHint">แตะหินเพื่อเลือกหรือยกเลิกการเลือก</p>
-        </div>
-
-        <div class="bracelet-preview-panel">
-          <div class="custom-step"><span>02</span><div><b data-i18n="previewDesign">ดูแบบกำไลของคุณ</b><small data-i18n="previewHint">ตัวอย่างการจัดเรียงหินโดยประมาณ</small></div></div>
-          <div class="bracelet-stage">
-            <div class="bracelet-preview" id="bracelet-preview" aria-label="Bracelet preview"></div>
-            <div class="preview-caption"><span>IT'S MYLIFE</span><small data-i18n="yourCreation">YOUR PERSONAL CREATION</small></div>
-          </div>
-          <div class="preview-legend" id="preview-legend"></div>
-        </div>
-
-        <aside class="custom-summary">
-          <div class="custom-step"><span>03</span><div><b data-i18n="makeItYours">ปรับขนาดให้พอดี</b><small data-i18n="sizeHint">เลือกขนาดเม็ดหินและข้อมือ</small></div></div>
-          <label class="custom-field"><span data-i18n="beadSize">ขนาดเม็ดหิน</span>
-            <select id="bead-size"><option value="6">6 mm</option><option value="8" selected>8 mm</option><option value="10">10 mm</option><option value="12">12 mm</option></select>
-          </label>
-          <label class="custom-field"><span data-i18n="wristSize">รอบข้อมือ</span>
-            <select id="wrist-size"><option value="14">14 cm</option><option value="15">15 cm</option><option value="16" selected>16 cm</option><option value="17">17 cm</option><option value="18">18 cm</option><option value="19">19 cm</option><option value="20">20 cm</option></select>
-          </label>
-          <div class="custom-selected">
-            <b data-i18n="selectedStones">หินที่เลือก</b>
-            <div id="selected-stones"><span class="selected-empty" data-i18n="selectStoneEmpty">ยังไม่ได้เลือกหิน</span></div>
-          </div>
-          <div class="custom-stats">
-            <div><span data-i18n="estimatedBeads">จำนวนเม็ดโดยประมาณ</span><strong id="bead-count">ประมาณ 20 เม็ด</strong></div>
-            <div><span data-i18n="beadDiameter">ขนาดเม็ด</span><strong id="bead-size-label">8 mm</strong></div>
-            <div><span data-i18n="wristLabel">รอบข้อมือ</span><strong id="wrist-size-label">16 cm</strong></div>
-          </div>
-          <button class="button custom-reset" id="custom-reset" type="button" data-i18n="resetDesign">เริ่มออกแบบใหม่</button>
-          <button class="button custom-add" id="custom-add" type="button" data-i18n="saveDesign">บันทึกแบบที่เลือก</button>
-          <p class="custom-disclaimer" data-i18n="customDisclaimer">* จำนวนเม็ดเป็นค่าประมาณ อาจปรับตามขนาดจริงของหินและการประกอบ</p>
-          <p class="custom-feedback" id="custom-feedback" aria-live="polite"></p>
-        </aside>
-      </div>
-    </section>
-
-    <section class="collection-banner" id="story">
+<section class="collection-banner" id="story">
       <div class="banner-symbol">✧</div><div><p class="eyebrow">A NEW CHAPTER</p><h2>Made with love,<br><em>worn with confidence.</em></h2><p data-i18n="bannerText">ทุกชิ้นมีเรื่องราว และเรื่องราวนั้นเป็นของคุณ</p></div><a href="#shop" class="button button-light"><span data-i18n="discover">ค้นพบคอลเลกชัน</span> <span>→</span></a>
     </section>
     <section class="newsletter" id="contact"><p class="eyebrow">STAY IN THE LOOP</p><h2 data-i18n="newsletterTitle">เรื่องราวดี ๆ ส่งถึงคุณ</h2><p data-i18n="newsletterText">ติดตามคอลเลกชันใหม่และข่าวสารจาก It's mylife</p><a class="text-link" href="https://www.instagram.com/" target="_blank" rel="noreferrer"><span data-i18n="instagram">ติดตาม Instagram ของเรา</span> ↗</a></section>
